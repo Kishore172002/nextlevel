@@ -1703,7 +1703,24 @@
                 box-shadow: none;
             }
         }
-    </style>
+    
+        /* Month dropdown (replaces the row of month buttons) */
+        .month-picker{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+        .month-picker label{font-size:.8rem;color:#A0AEC0;font-weight:600;text-transform:uppercase;letter-spacing:.6px;}
+        .month-select{appearance:none;-webkit-appearance:none;min-width:240px;max-width:100%;padding:.65rem 2.6rem .65rem 1rem;border-radius:10px;border:1px solid var(--accent,#4285F4);background:var(--bg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23E8EAED' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 1rem center;color:#E8EAED;font-size:.9rem;font-weight:600;cursor:pointer;}
+        .month-select:focus{outline:2px solid var(--accent,#4285F4);outline-offset:2px;}
+        .month-select option{background:#1A202C;color:#E8EAED;}
+        #kw-body td:nth-child(2){min-width:210px;}
+        .kw-details{background:var(--bg-card);border:1px solid rgba(66,133,244,0.4);border-radius:16px;margin:1.5rem 0;overflow:hidden;}
+        .kw-details>summary{list-style:none;cursor:pointer;padding:1.1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:1rem;font-weight:800;color:#fff;background:linear-gradient(135deg,rgba(66,133,244,0.16),rgba(52,168,83,0.06));}
+        .kw-details>summary::-webkit-details-marker{display:none;}
+        .kw-details>summary::after{content:'▾';font-size:1.1rem;color:#4285F4;transition:transform .2s ease;}
+        .kw-details[open]>summary::after{transform:rotate(180deg);}
+        .kw-details>summary:focus-visible{outline:2px solid #4285F4;outline-offset:-2px;}
+        .kw-summary-hint{font-size:.75rem;font-weight:500;color:#A0AEC0;margin-left:auto;}
+        .kw-details-body{padding:1.25rem 1.5rem 0;border-top:1px solid var(--border);}
+        #kw-body td:nth-child(4){min-width:130px;}
+</style>
 </head>
 
 <body>
@@ -1775,10 +1792,10 @@
         <section id="overview-page" class="page-section active">
             <div class="page-header">
                 <h1 class="page-title">Campaign Performance Overview</h1>
-                <p class="page-subtitle">October 1, 2025 – October 31, 2026</p>
+                <p class="page-subtitle">October 1, 2025 – November 20, 2026</p>
                 <p class="page-description">Consolidated multi-platform campaign analysis across Meta Ads, Google Ads
                     (Search + Store Visit), and Instagram Boosting — all spend figures verified from source data.
-                    Updated with full October 2026 data for Meta Ads, Google Ads, Instagram and ChatGPT Ads (Sep 25 – Oct 31 now fully counted), plus October Instagram boosting and Instagram Google Search Console data.</p>
+                    Updated with November 2026 data (Nov 1–20, month in progress) for Meta Ads, Google Ads and Instagram. ChatGPT Ads campaigns are paused, so November adds no ChatGPT spend.</p>
             </div>
 
             <!-- ── Spend Summary Banner ── -->
@@ -1786,29 +1803,29 @@
                 style="background:linear-gradient(135deg,rgba(232,71,24,0.12),rgba(0,217,192,0.08));border:2px solid rgba(232,71,24,0.3);border-radius:14px;padding:1.4rem 2rem;margin-bottom:1rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap;">
                 <div>
                     <div style="font-size:.75rem;color:#A0AEC0;text-transform:uppercase;letter-spacing:.8px;margin-bottom:.3rem;">Total Ad Spend (excl. GST)</div>
-                    <div style="font-size:2rem;font-weight:800;color:#00D9C0;">₹10,50,788</div>
+                    <div style="font-size:2rem;font-weight:800;color:#00D9C0;">₹10,94,749</div>
                 </div>
                 <div style="width:1px;height:50px;background:rgba(255,255,255,0.1);"></div>
                 <div>
                     <div style="font-size:.75rem;color:#A0AEC0;text-transform:uppercase;letter-spacing:.8px;margin-bottom:.3rem;">Total Ad Spend (incl. 18% GST)</div>
-                    <div style="font-size:2rem;font-weight:800;color:#fff;">₹12,39,930</div>
+                    <div style="font-size:2rem;font-weight:800;color:#fff;">₹12,91,804</div>
                 </div>
                 <div style="width:1px;height:50px;background:rgba(255,255,255,0.1);"></div>
                 <div>
                     <div style="font-size:.75rem;color:#A0AEC0;text-transform:uppercase;letter-spacing:.8px;margin-bottom:.3rem;">GST Amount (18%)</div>
-                    <div style="font-size:1.4rem;font-weight:700;color:#FBBC04;">₹1,89,142</div>
+                    <div style="font-size:1.4rem;font-weight:700;color:#FBBC04;">₹1,97,055</div>
                 </div>
                 <div style="display:flex;gap:1.2rem;flex-wrap:wrap;">
                     <div style="text-align:center;">
-                        <div style="font-size:1.1rem;font-weight:800;color:#0084FF;">₹5,40,539</div>
+                        <div style="font-size:1.1rem;font-weight:800;color:#0084FF;">₹5,63,808</div>
                         <div style="font-size:.7rem;color:#A0AEC0;text-transform:uppercase;">Meta Ads</div>
                     </div>
                     <div style="text-align:center;">
-                        <div style="font-size:1.1rem;font-weight:800;color:#4285F4;">₹3,84,968</div>
+                        <div style="font-size:1.1rem;font-weight:800;color:#4285F4;">₹4,01,786</div>
                         <div style="font-size:.7rem;color:#A0AEC0;text-transform:uppercase;">Google Ads</div>
                     </div>
                     <div style="text-align:center;">
-                        <div style="font-size:1.1rem;font-weight:800;color:#C13584;">₹92,818</div>
+                        <div style="font-size:1.1rem;font-weight:800;color:#C13584;">₹96,690</div>
                         <div style="font-size:.7rem;color:#A0AEC0;text-transform:uppercase;">Instagram</div>
                     </div>
                     <div style="text-align:center;">
@@ -1823,37 +1840,37 @@
                 <div style="background:rgba(0,132,255,0.07);border:1px solid rgba(0,132,255,0.2);border-radius:10px;padding:.9rem 1.1rem;">
                     <div style="font-size:.68rem;color:#A0AEC0;text-transform:uppercase;letter-spacing:.6px;margin-bottom:.3rem;">👥 Meta Ads</div>
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.2rem;">
-                        <span style="font-size:.75rem;color:#A0AEC0;">Ex-GST</span><span style="font-weight:700;color:#0084FF;">₹5,40,538.62</span>
+                        <span style="font-size:.75rem;color:#A0AEC0;">Ex-GST</span><span style="font-weight:700;color:#0084FF;">₹5,63,807.59</span>
                     </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.2rem;">
-                        <span style="font-size:.75rem;color:#A0AEC0;">GST (18%)</span><span style="font-weight:600;color:#FBBC04;">₹97,296.95</span>
+                        <span style="font-size:.75rem;color:#A0AEC0;">GST (18%)</span><span style="font-weight:600;color:#FBBC04;">₹1,01,485.37</span>
                     </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.08);padding-top:.25rem;margin-top:.25rem;">
-                        <span style="font-size:.75rem;color:#A0AEC0;">Incl. GST</span><span style="font-weight:800;color:#fff;">₹6,37,835.57</span>
+                        <span style="font-size:.75rem;color:#A0AEC0;">Incl. GST</span><span style="font-weight:800;color:#fff;">₹6,65,292.96</span>
                     </div>
                 </div>
                 <div style="background:rgba(66,133,244,0.07);border:1px solid rgba(66,133,244,0.2);border-radius:10px;padding:.9rem 1.1rem;">
                     <div style="font-size:.68rem;color:#A0AEC0;text-transform:uppercase;letter-spacing:.6px;margin-bottom:.3rem;">🔍 Google Ads ✅ CSV</div>
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.2rem;">
-                        <span style="font-size:.75rem;color:#A0AEC0;">Ex-GST</span><span style="font-weight:700;color:#4285F4;">₹3,84,967.60</span>
+                        <span style="font-size:.75rem;color:#A0AEC0;">Ex-GST</span><span style="font-weight:700;color:#4285F4;">₹4,01,786.22</span>
                     </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.2rem;">
-                        <span style="font-size:.75rem;color:#A0AEC0;">GST (18%)</span><span style="font-weight:600;color:#FBBC04;">₹69,294.17</span>
+                        <span style="font-size:.75rem;color:#A0AEC0;">GST (18%)</span><span style="font-weight:600;color:#FBBC04;">₹72,321.52</span>
                     </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.08);padding-top:.25rem;margin-top:.25rem;">
-                        <span style="font-size:.75rem;color:#A0AEC0;">Incl. GST</span><span style="font-weight:800;color:#fff;">₹4,54,261.77</span>
+                        <span style="font-size:.75rem;color:#A0AEC0;">Incl. GST</span><span style="font-weight:800;color:#fff;">₹4,74,107.74</span>
                     </div>
                 </div>
                 <div style="background:rgba(193,53,132,0.07);border:1px solid rgba(193,53,132,0.2);border-radius:10px;padding:.9rem 1.1rem;">
                     <div style="font-size:.68rem;color:#A0AEC0;text-transform:uppercase;letter-spacing:.6px;margin-bottom:.3rem;">📱 Instagram</div>
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.2rem;">
-                        <span style="font-size:.75rem;color:#A0AEC0;">Ex-GST</span><span style="font-weight:700;color:#C13584;">₹92,817.64</span>
+                        <span style="font-size:.75rem;color:#A0AEC0;">Ex-GST</span><span style="font-weight:700;color:#C13584;">₹96,690.50</span>
                     </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.2rem;">
-                        <span style="font-size:.75rem;color:#A0AEC0;">GST (18%)</span><span style="font-weight:600;color:#FBBC04;">₹16,707.18</span>
+                        <span style="font-size:.75rem;color:#A0AEC0;">GST (18%)</span><span style="font-weight:600;color:#FBBC04;">₹17,404.29</span>
                     </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.08);padding-top:.25rem;margin-top:.25rem;">
-                        <span style="font-size:.75rem;color:#A0AEC0;">Incl. GST</span><span style="font-weight:800;color:#fff;">₹1,09,524.82</span>
+                        <span style="font-size:.75rem;color:#A0AEC0;">Incl. GST</span><span style="font-weight:800;color:#fff;">₹1,14,094.79</span>
                     </div>
                 </div>
                 <div style="background:rgba(16,163,127,0.07);border:1px solid rgba(16,163,127,0.25);border-radius:10px;padding:.9rem 1.1rem;">
@@ -1871,13 +1888,13 @@
                 <div style="background:linear-gradient(135deg,rgba(0,217,192,0.1),rgba(0,217,192,0.04));border:2px solid rgba(0,217,192,0.3);border-radius:10px;padding:.9rem 1.1rem;">
                     <div style="font-size:.68rem;color:#00D9C0;text-transform:uppercase;letter-spacing:.6px;font-weight:700;margin-bottom:.3rem;">📊 GRAND TOTAL</div>
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.2rem;">
-                        <span style="font-size:.75rem;color:#A0AEC0;">Ex-GST</span><span style="font-weight:700;color:#00D9C0;">₹10,50,788.34</span>
+                        <span style="font-size:.75rem;color:#A0AEC0;">Ex-GST</span><span style="font-weight:700;color:#00D9C0;">₹10,94,748.79</span>
                     </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.2rem;">
-                        <span style="font-size:.75rem;color:#A0AEC0;">Total GST</span><span style="font-weight:600;color:#FBBC04;">₹1,89,141.91</span>
+                        <span style="font-size:.75rem;color:#A0AEC0;">Total GST</span><span style="font-weight:600;color:#FBBC04;">₹1,97,054.78</span>
                     </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.08);padding-top:.25rem;margin-top:.25rem;">
-                        <span style="font-size:.75rem;color:#A0AEC0;">Incl. GST</span><span style="font-weight:800;color:#fff;font-size:1rem;">₹12,39,930.25</span>
+                        <span style="font-size:.75rem;color:#A0AEC0;">Incl. GST</span><span style="font-weight:800;color:#fff;font-size:1rem;">₹12,91,803.57</span>
                     </div>
                 </div>
             </div>
@@ -1889,48 +1906,48 @@
                         <div class="metric-icon">💰</div><span class="metric-badge badge-good">Total Spend</span>
                     </div>
                     <div class="metric-label">Total Investment (ex-GST)</div>
-                    <div class="metric-value">₹10.51L</div>
-                    <div class="metric-change">₹12.40L incl. 18% GST</div>
+                    <div class="metric-value">₹10.95L</div>
+                    <div class="metric-change">₹12.92L incl. 18% GST · to Nov 20, 2026</div>
                 </div>
                 <div class="metric-card">
                     <div class="metric-header">
                         <div class="metric-icon">🎯</div><span class="metric-badge badge-excellent">Results</span>
                     </div>
                     <div class="metric-label">Total Cross-Platform Results</div>
-                    <div class="metric-value">4,80,754</div>
-                    <div class="metric-change">Leads + Clicks/Visits + IG Results (Oct 2025 – Oct 31, 2026)</div>
+                    <div class="metric-value">4,86,228</div>
+                    <div class="metric-change">Leads + Clicks/Visits + IG Results (Oct 2025 – Nov 20, 2026) · 83% are Instagram engagements</div>
                 </div>
                 <div class="metric-card">
                     <div class="metric-header">
                         <div class="metric-icon">📊</div><span class="metric-badge badge-good">Efficiency</span>
                     </div>
-                    <div class="metric-label">Blended Cost / Result</div>
-                    <div class="metric-value">₹2.19</div>
-                    <div class="metric-change">Across all channels (ex-GST) · IG engagements pull this down</div>
+                    <div class="metric-label">Cost / Lead, Click or Visit</div>
+                    <div class="metric-value">₹11.79</div>
+                    <div class="metric-change">Meta leads + Google clicks/store visits + ChatGPT clicks (ex-GST, excl. Instagram engagements) · ₹2.25 if IG engagements are counted</div>
                 </div>
                 <div class="metric-card">
                     <div class="metric-header">
                         <div class="metric-icon">👥</div><span class="metric-badge badge-excellent">Reach</span>
                     </div>
                     <div class="metric-label">Total Reach (Meta + IG)</div>
-                    <div class="metric-value">13.33M</div>
-                    <div class="metric-change">Meta 6.84M · Instagram 6.49M (Oct 2025 – Oct 2026)</div>
+                    <div class="metric-value">13.69M</div>
+                    <div class="metric-change">Meta 7.05M · Instagram 6.64M (Oct 2025 – Nov 20, 2026)</div>
                 </div>
                 <div class="metric-card">
                     <div class="metric-header">
                         <div class="metric-icon">💬</div><span class="metric-badge badge-good">Meta</span>
                     </div>
                     <div class="metric-label">Meta Conversations</div>
-                    <div class="metric-value">7,180</div>
-                    <div class="metric-change">₹75.28 CPR · ₹5,40,539 spend (Oct 2025 – Oct 31, 2026)</div>
+                    <div class="metric-value">7,588</div>
+                    <div class="metric-change">₹74.30 CPR · ₹5,63,808 spend (Oct 2025 – Nov 20, 2026)</div>
                 </div>
                 <div class="metric-card">
                     <div class="metric-header">
                         <div class="metric-icon">🛒</div><span class="metric-badge badge-excellent">Google PMax</span>
                     </div>
                     <div class="metric-label">Store Conversions (All Locations)</div>
-                    <div class="metric-value">~26,735+</div>
-                    <div class="metric-change">To Oct 31 · Oct added 1,626; Aug store-visit split not in export</div>
+                    <div class="metric-value">~27,321+</div>
+                    <div class="metric-change">To Nov 20 · Nov added 586; Aug store-visit split not in export</div>
                 </div>
             </div>
 
@@ -1957,7 +1974,7 @@
                                 <div style="font-size:.7rem;color:#A0AEC0;">WhatsApp conversations · Oct–May</div>
                             </td>
                             <td class="highlight">₹3,23,722.46</td>
-                            <td>30.81%</td>
+                            <td>29.57%</td>
                             <td>Conversations (Leads)</td>
                             <td class="highlight">2,918</td>
                             <td>₹110.94</td>
@@ -1968,7 +1985,7 @@
                                 <div style="font-size:.7rem;color:#A0AEC0;">Search + Store Visit · Oct–May 2026</div>
                             </td>
                             <td class="highlight">₹2,49,757.82</td>
-                            <td>23.77%</td>
+                            <td>22.81%</td>
                             <td>Search Clicks + SV Conversions</td>
                             <td class="highlight">35,473</td>
                             <td>₹7.04</td>
@@ -1979,7 +1996,7 @@
                                 <div style="font-size:.7rem;color:#A0AEC0;">159+ posts boosted · Oct–May</div>
                             </td>
                             <td class="highlight">₹57,935.74</td>
-                            <td>5.51%</td>
+                            <td>5.29%</td>
                             <td>Clicks + Profile Visits</td>
                             <td class="highlight">16,534</td>
                             <td>₹3.50</td>
@@ -1990,7 +2007,7 @@
                                 <div style="font-size:.7rem;color:#A0AEC0;">WhatsApp conversations · Jun 2026 (full month)</div>
                             </td>
                             <td class="highlight">₹48,839.96</td>
-                            <td>4.65%</td>
+                            <td>4.46%</td>
                             <td>Conversations (Leads)</td>
                             <td class="highlight">635</td>
                             <td>₹76.91</td>
@@ -2001,7 +2018,7 @@
                                 <div style="font-size:.7rem;color:#A0AEC0;">Search + Store Visit · Jun 2026 (full month)</div>
                             </td>
                             <td class="highlight">₹26,648.12</td>
-                            <td>2.54%</td>
+                            <td>2.43%</td>
                             <td>Search Clicks + SV Conversions</td>
                             <td class="highlight">11,445</td>
                             <td>₹2.33</td>
@@ -2012,7 +2029,7 @@
                                 <div style="font-size:.7rem;color:#A0AEC0;">25 posts + 8 engagement boosts · Jun 2026</div>
                             </td>
                             <td class="highlight">₹9,325.63</td>
-                            <td>0.89%</td>
+                            <td>0.85%</td>
                             <td>Clicks + Profile Visits</td>
                             <td class="highlight">1,599</td>
                             <td>₹5.83</td>
@@ -2023,7 +2040,7 @@
                                 <div style="font-size:.7rem;color:#A0AEC0;">WhatsApp conversations · Jul 1–31, 2026 (full month)</div>
                             </td>
                             <td class="highlight">₹49,740.32</td>
-                            <td>4.73%</td>
+                            <td>4.54%</td>
                             <td>Conversations (Leads)</td>
                             <td class="highlight">934</td>
                             <td>₹53.26</td>
@@ -2034,7 +2051,7 @@
                                 <div style="font-size:.7rem;color:#A0AEC0;">Search + PMax (Store Visit) · Jul 1–31, 2026 (full month)</div>
                             </td>
                             <td class="highlight">₹25,705.88</td>
-                            <td>2.45%</td>
+                            <td>2.35%</td>
                             <td>Search Clicks + PMax Store Visits/Directions</td>
                             <td class="highlight">7,662</td>
                             <td>₹3.35</td>
@@ -2045,7 +2062,7 @@
                                 <div style="font-size:.7rem;color:#A0AEC0;">11 boosted assets · Jul 1–31, 2026 (full month)</div>
                             </td>
                             <td class="highlight">₹5,253.77</td>
-                            <td>0.50%</td>
+                            <td>0.48%</td>
                             <td>Engagements + Profile Visits</td>
                             <td class="highlight">1,16,246</td>
                             <td>₹0.05</td>
@@ -2056,7 +2073,7 @@
                                 <div style="font-size:.7rem;color:#A0AEC0;">WhatsApp conversations · Aug 1–31, 2026 (full month)</div>
                             </td>
                             <td class="highlight">₹38,604.01</td>
-                            <td>3.67%</td>
+                            <td>3.53%</td>
                             <td>Conversations (Leads)</td>
                             <td class="highlight">961</td>
                             <td>₹40.17</td>
@@ -2067,7 +2084,7 @@
                                 <div style="font-size:.7rem;color:#A0AEC0;">Search + PMax (Store Visit) · Aug 1–31, 2026 (full month)</div>
                             </td>
                             <td class="highlight">₹26,750.60</td>
-                            <td>2.55%</td>
+                            <td>2.44%</td>
                             <td>Total Clicks*</td>
                             <td class="highlight">8,723</td>
                             <td>₹3.07</td>
@@ -2078,7 +2095,7 @@
                                 <div style="font-size:.7rem;color:#A0AEC0;">12 boosted assets · Aug 1–31, 2026 (full month)</div>
                             </td>
                             <td class="highlight">₹4,898.55</td>
-                            <td>0.47%</td>
+                            <td>0.45%</td>
                             <td>Engagements + Profile Visits + Messages</td>
                             <td class="highlight">1,40,356</td>
                             <td>₹0.035</td>
@@ -2089,7 +2106,7 @@
                                 <div style="font-size:.7rem;color:#A0AEC0;">WhatsApp conversations · Sep 1–30, 2026 (full month)</div>
                             </td>
                             <td class="highlight">₹39,662.71</td>
-                            <td>3.77%</td>
+                            <td>3.62%</td>
                             <td>Conversations (Leads)</td>
                             <td class="highlight">865</td>
                             <td>₹45.85</td>
@@ -2100,7 +2117,7 @@
                                 <div style="font-size:.7rem;color:#A0AEC0;">Search + PMax (Store Visit) · Sep 1–30, 2026 (full month)</div>
                             </td>
                             <td class="highlight">₹27,831.82</td>
-                            <td>2.65%</td>
+                            <td>2.54%</td>
                             <td>Search Clicks + PMax Store Visits</td>
                             <td class="highlight">3,198</td>
                             <td>₹8.70</td>
@@ -2111,7 +2128,7 @@
                                 <div style="font-size:.7rem;color:#A0AEC0;">13 boosted assets · Sep 1–30, 2026 (full month)</div>
                             </td>
                             <td class="highlight">₹11,442.90</td>
-                            <td>1.09%</td>
+                            <td>1.05%</td>
                             <td>ThruPlays + Engagements + Profile Visits</td>
                             <td class="highlight">1,15,608</td>
                             <td>₹0.099</td>
@@ -2122,7 +2139,7 @@
                                 <div style="font-size:.7rem;color:#A0AEC0;">2 traffic campaigns · Sep 25–30, 2026</div>
                             </td>
                             <td class="highlight">₹3,344.34</td>
-                            <td>0.32%</td>
+                            <td>0.31%</td>
                             <td>Clicks (conversions not yet tracking)</td>
                             <td class="highlight">469</td>
                             <td>₹7.13</td>
@@ -2133,7 +2150,7 @@
                                 <div style="font-size:.7rem;color:#A0AEC0;">WhatsApp conversations · Oct 1–31, 2026 (full month)</div>
                             </td>
                             <td class="highlight">₹39,969.16</td>
-                            <td>3.80%</td>
+                            <td>3.65%</td>
                             <td>Conversations (Leads)</td>
                             <td class="highlight">867</td>
                             <td>₹46.10</td>
@@ -2144,7 +2161,7 @@
                                 <div style="font-size:.7rem;color:#A0AEC0;">Search + PMax (Store Visit) · Oct 1–31, 2026 (full month)</div>
                             </td>
                             <td class="highlight">₹28,273.36</td>
-                            <td>2.69%</td>
+                            <td>2.58%</td>
                             <td>Search Clicks + PMax Store Visits</td>
                             <td class="highlight">3,074</td>
                             <td>₹9.20</td>
@@ -2155,7 +2172,7 @@
                                 <div style="font-size:.7rem;color:#A0AEC0;">New Traffic campaign · Oct 1–31, 2026 (full month)</div>
                             </td>
                             <td class="highlight">₹29,120.14</td>
-                            <td>2.77%</td>
+                            <td>2.66%</td>
                             <td>Clicks (conversions not yet tracking)</td>
                             <td class="highlight">5,871</td>
                             <td>₹4.96</td>
@@ -2166,32 +2183,65 @@
                                 <div style="font-size:.7rem;color:#A0AEC0;">10 boosted assets · Oct 1–31, 2026 (full month)</div>
                             </td>
                             <td class="highlight">₹3,961.05</td>
-                            <td>0.38%</td>
+                            <td>0.36%</td>
                             <td>Engagements + Profile Visits</td>
                             <td class="highlight">7,316</td>
                             <td>₹0.54</td>
                             <td>1.78L</td>
                         </tr>
+                        <tr style="background:rgba(0,132,255,0.05);">
+                            <td><span style="color:#0084FF;font-weight:700;">💬 Meta Ads 🆕</span>
+                                <div style="font-size:.7rem;color:#A0AEC0;">WhatsApp conversations · Nov 1–20, 2026 (month in progress)</div>
+                            </td>
+                            <td class="highlight">₹23,268.97</td>
+                            <td>2.13%</td>
+                            <td>Conversations (Leads)</td>
+                            <td class="highlight">408</td>
+                            <td>₹57.03</td>
+                            <td>2.05L</td>
+                        </tr>
+                        <tr style="background:rgba(66,133,244,0.05);">
+                            <td><span style="color:#4285F4;font-weight:700;">🔍 Google Ads 🆕</span>
+                                <div style="font-size:.7rem;color:#A0AEC0;">Search + PMax (Store Visit) · Nov 1–20, 2026 (month in progress)</div>
+                            </td>
+                            <td class="highlight">₹16,818.62</td>
+                            <td>1.54%</td>
+                            <td>Search Clicks + PMax Store Visits</td>
+                            <td class="highlight">1,158</td>
+                            <td>₹14.52</td>
+                            <td>—</td>
+                        </tr>
+                        <tr style="background:rgba(193,53,132,0.05);">
+                            <td><span style="color:#C13584;font-weight:700;">📱 Instagram Boosting 🆕</span>
+                                <div style="font-size:.7rem;color:#A0AEC0;">4 boosted assets · Nov 1–20, 2026 (month in progress)</div>
+                            </td>
+                            <td class="highlight">₹3,872.86</td>
+                            <td>0.35%</td>
+                            <td>Profile Visits + Post Interactions</td>
+                            <td class="highlight">3,908</td>
+                            <td>₹0.99</td>
+                            <td>1.49L</td>
+                        </tr>
                         <tr style="font-weight:700;background:rgba(0,217,192,0.06);border-top:2px solid #2D3748;">
-                            <td class="highlight">📈 Total (Oct 2025 – Oct 31, 2026, excl. GST)</td>
-                            <td class="highlight" style="color:#00D9C0;">₹10,50,788.34</td>
+                            <td class="highlight">📈 Total (Oct 2025 – Nov 20, 2026, excl. GST)</td>
+                            <td class="highlight" style="color:#00D9C0;">₹10,94,748.79</td>
                             <td>100%</td>
                             <td>All result types</td>
-                            <td class="highlight" style="color:#00D9C0;">4,80,754</td>
-                            <td style="color:#00D9C0;">₹2.19</td>
-                            <td>13.3M+</td>
+                            <td class="highlight" style="color:#00D9C0;">4,86,228</td>
+                            <td style="color:#00D9C0;">₹2.25<div style="font-size:.68rem;color:#A0AEC0;font-weight:500;">₹11.79 excl. IG engagements</div></td>
+                            <td>13.7M+</td>
                         </tr>
                         <tr style="font-weight:700;background:rgba(251,188,4,0.06);">
-                            <td class="highlight">📈 Total (Oct 2025 – Oct 31, 2026, incl. 18% GST)</td>
-                            <td class="highlight" style="color:#FBBC04;">₹12,39,930.25</td>
+                            <td class="highlight">📈 Total (Oct 2025 – Nov 20, 2026, incl. 18% GST)</td>
+                            <td class="highlight" style="color:#FBBC04;">₹12,91,803.57</td>
                             <td>—</td>
-                            <td>GST: ₹1,89,141.91</td>
+                            <td>GST: ₹1,97,054.78</td>
                             <td>—</td>
                             <td>—</td>
                             <td>—</td>
                         </tr>
                         <tr>
-                            <td colspan="7" style="font-size:.7rem;color:#A0AEC0;padding:.6rem 1rem;background:rgba(251,188,4,0.05);">*Google's August export had no per-campaign conversion split, so August uses total clicks (3,331 account-level conversions are shown in the Google tab). September and October use the usual Search clicks + PMax store visits blend. ChatGPT Ads conversions still read 0 across all 6,340 clicks (Sep 25 – Oct 31) because the conversion event isn't reporting — see the ChatGPT Ads tab.</td>
+                            <td colspan="7" style="font-size:.7rem;color:#A0AEC0;padding:.6rem 1rem;background:rgba(251,188,4,0.05);">*Google's August export had no per-campaign conversion split, so August uses total clicks (3,331 account-level conversions are shown in the Google tab). September, October and November use the usual Search clicks + PMax store visits blend. "Result" means different things per platform (a Meta lead, a Google click or store visit, an Instagram engagement), so compare cost per result within a platform, not across platforms. November is Nov 1–20 only. ChatGPT Ads conversions still read 0 across all 6,340 clicks (Sep 25 – Oct 31) because the conversion event isn't reporting — see the ChatGPT Ads tab.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -2207,13 +2257,13 @@
                 </div>
                 <div class="chart-card">
                     <div class="chart-header">
-                        <div class="chart-title">Cost Per Result by Platform (₹) — October 2026</div>
+                        <div class="chart-title">Cost Per Result by Platform (₹) — November 2026 (Nov 1–20)</div>
                     </div>
                     <div class="chart-wrap"><canvas id="platformEfficiencyChart"></canvas></div>
                 </div>
                 <div class="chart-card full-width">
                     <div class="chart-header">
-                        <div class="chart-title">Monthly Spend by Platform (₹) — Oct 2025 to Oct 2026</div>
+                        <div class="chart-title">Monthly Spend by Platform (₹) — Oct 2025 to Nov 2026</div>
                     </div>
                     <div class="chart-wrap tall"><canvas id="monthlySpendChart"></canvas></div>
                 </div>
@@ -2225,37 +2275,33 @@
                 <div class="insight-grid">
                     <div class="insight-card">
                         <div class="insight-icon">📅</div>
-                        <div class="insight-title">October 2026 — Month in Review</div>
-                        <div class="insight-description">Meta delivered <span class="insight-stat">867 leads at ₹46.10 CPR</span> — Rest Off (₹24.68) and Cust+Lookalike (₹36.07, up from 98 to 243 leads) carried it, while the three OMR campaigns produced just 51 leads on ₹12,293. Google PMax drove <span class="insight-stat">1,626 store visits</span> at ₹11.58/visit (down 18% on Sep); Search CTR eased to 5.20%.</div>
+                        <div class="insight-title">November 2026 (Nov 1–20) — Month So Far</div>
+                        <div class="insight-description">Meta delivered <span class="insight-stat">408 leads at ₹57.03 CPR</span> on ₹23,269. Google spent ₹16,819: Search CTR jumped to <span class="insight-stat">9.57%</span> (from 5.20% in Oct) and PMax drove 586 store visits, but cost per visit rose to ₹21.15 (₹11.58 in Oct). Instagram spent ₹3,873 on 4 boosts. ChatGPT Ads stayed paused.</div>
                     </div>
                     <div class="insight-card">
-                        <div class="insight-icon">🤖</div>
-                        <div class="insight-title">ChatGPT Ads — Campaigns Paused</div>
-                        <div class="insight-description">The New Traffic campaign ran all October: <span class="insight-stat">5,871 clicks from 1,13,056 impressions on ₹29,120</span> (₹4.96 per click). Since Sep 25, ChatGPT Ads delivered 6,340 clicks for ₹32,464. Both campaigns are now paused.</div>
+                        <div class="insight-icon">🔄</div>
+                        <div class="insight-title">New Meta Campaign Structure (Nov 17–19)</div>
+                        <div class="insight-description">All earlier lead campaigns were switched off and four new <span class="insight-stat">NextLevel X RevinTech</span> campaigns launched: OMR (Nov 17), Choolai, Retargeting & Lookalike and Rest of Locations (Nov 19). They are still in the learning phase (4 leads on ₹836 so far), so judge them from December.</div>
                     </div>
                     <div class="insight-card">
                         <div class="insight-icon">💬</div>
                         <div class="insight-title">Meta Ads — Lead Generation</div>
-                        <div class="insight-description">Delivered <span class="insight-stat">3,553 WhatsApp
-                                conversations</span> at ₹104.86 blended CPR across Choolai, Salem, OMR & multi-location (Oct–Jun). June alone added 635 leads at <span class="insight-stat">₹76.91 CPR</span> — the 4 June-launched campaigns are now past learning phase.</div>
+                        <div class="insight-description"><span class="insight-stat">7,588 WhatsApp conversations</span> at ₹74.30 blended CPR (Oct 2025 – Nov 20, 2026). Best November performers before the switch: Rest Off Locations (<span class="insight-stat">₹32.34 CPR</span>) and Custom + Lookalike (₹44.86). The OMR Tailored campaign cost ₹215 per lead.</div>
                     </div>
                     <div class="insight-card">
                         <div class="insight-icon">🎯</div>
                         <div class="insight-title">Google PMax — Store Conversions</div>
-                        <div class="insight-description">Google Store Visit delivered <span class="insight-stat">18,610
-                                conversions</span> across 4 locations on ₹1,85,014 spend (Oct–Jun). June alone added 307 PMax store-visit conversions, with Updated Store Visit OMR delivering the most Get Directions of the month.</div>
+                        <div class="insight-description">About <span class="insight-stat">27,321 store-visit conversions</span> across all locations since Oct 2025. November so far: 586 visits (Choolai 214, OMR 201, Rest of Locations 171). Rest of Locations is still cheapest at ₹15.53/visit; Choolai is the costliest at ₹23.80.</div>
                     </div>
                     <div class="insight-card">
                         <div class="insight-icon">🔍</div>
-                        <div class="insight-title">Google Search — Consistent Growth</div>
-                        <div class="insight-description">20,205 total search clicks (Oct–Jun). June added 3,035 clicks at <span class="insight-stat">7.58% CTR</span> — the highest monthly Search CTR on record, up from 3.86% in April.</div>
+                        <div class="insight-title">Google Search — Sharper Targeting</div>
+                        <div class="insight-description">November Search: 572 clicks from 5,976 impressions at <span class="insight-stat">9.57% CTR</span>, the highest monthly Search CTR on record (previous high: 7.58% in June), at ₹7.73 CPC. AI Max expanded matches dropped to zero (111 clicks in Oct), so traffic now comes only from your own keywords. Daily budget is ₹390.</div>
                     </div>
                     <div class="insight-card">
                         <div class="insight-icon">📱</div>
                         <div class="insight-title">Instagram — Widest Reach</div>
-                        <div class="insight-description">184+ posts reached <span class="insight-stat">45.25L
-                                people</span> generating 18,133 results at just <span class="insight-stat">₹3.71
-                                CPR</span> blended. June introduced a new "engagement boost" campaign format alongside 25 individual post boosts and the influencer video campaign.</div>
+                        <div class="insight-description"><span class="insight-stat">6.64M people reached</span> since Oct 2025 on ₹96,690. November's "Long Time Boosting" campaign drove 3,008 post interactions at ₹0.66 each, and the "Two legends" posts brought 900 profile visits.</div>
                     </div>
                 </div>
             </div>
@@ -2266,41 +2312,27 @@
         <section id="google-page" class="page-section">
             <div class="page-header">
                 <h1 class="page-title">Google Ads Performance</h1>
-                <p class="page-subtitle">Search + Store Visit Campaigns · Oct 2025 – Oct 31, 2026</p>
+                <p class="page-subtitle">Search + Store Visit Campaigns · Oct 2025 – Nov 20, 2026</p>
                 <p class="page-description">Search Ads active from Oct 2025 across Chennai targeting. Store Visit
                     campaigns (Choolai, OMR, Salem, Rest of Locations) driving store-visit conversions across all 4
-                    branches. October 2026 full-month data now included.</p>
+                    branches. November 2026 data (Nov 1–20) now included — pick a month from the dropdown.</p>
             </div>
 
             <!-- ── Google View Tabs ── -->
-            <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;">
-                <button onclick="showGoogleView('google-all',this)" id="google-tab-all"
-                    style="padding:.55rem 1.2rem;background:linear-gradient(135deg,#4285F4,#34A853);border:none;border-radius:8px;color:#fff;cursor:pointer;font-size:.85rem;font-weight:600;white-space:nowrap;">📊
-                    All Months (Oct–Oct)</button>
-                <button onclick="showGoogleView('google-march',this)" id="google-tab-march"
-                    style="padding:.55rem 1.2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-secondary);cursor:pointer;font-size:.85rem;font-weight:500;white-space:nowrap;">🗓️
-                    March 2026</button>
-                <button onclick="showGoogleView('google-april',this)" id="google-tab-april"
-                    style="padding:.55rem 1.2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-secondary);cursor:pointer;font-size:.85rem;font-weight:500;white-space:nowrap;">🗓️
-                    April 2026</button>
-                <button onclick="showGoogleView('google-may',this)" id="google-tab-may"
-                    style="padding:.55rem 1.2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-secondary);cursor:pointer;font-size:.85rem;font-weight:500;white-space:nowrap;">🗓️
-                    May 2026</button>
-                <button onclick="showGoogleView('google-june',this)" id="google-tab-june"
-                    style="padding:.55rem 1.2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-secondary);cursor:pointer;font-size:.85rem;font-weight:500;white-space:nowrap;">🗓️
-                    June 2026</button>
-                <button onclick="showGoogleView('google-july',this)" id="google-tab-july"
-                    style="padding:.55rem 1.2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-secondary);cursor:pointer;font-size:.85rem;font-weight:500;white-space:nowrap;">🗓️
-                    July 2026</button>
-                <button onclick="showGoogleView('google-august',this)" id="google-tab-august"
-                    style="padding:.55rem 1.2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-secondary);cursor:pointer;font-size:.85rem;font-weight:500;white-space:nowrap;">🗓️
-                    August 2026</button>
-                <button onclick="showGoogleView('google-september',this)" id="google-tab-september"
-                    style="padding:.55rem 1.2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-secondary);cursor:pointer;font-size:.85rem;font-weight:500;white-space:nowrap;">🗓️
-                    September 2026</button>
-                <button onclick="showGoogleView('google-october',this)" id="google-tab-october"
-                    style="padding:.55rem 1.2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-secondary);cursor:pointer;font-size:.85rem;font-weight:500;white-space:nowrap;">🗓️
-                    October 2026</button>
+            <div class="month-picker">
+                <label for="google-month-select">📅 Select month</label>
+                <select id="google-month-select" class="month-select" style="--accent:#4285F4;" onchange="showGoogleView(this.value, null)">
+                    <option value="google-all" selected>📊 All Months (Oct 2025 – Oct 2026)</option>
+                    <option value="google-november">November 2026 (Nov 1–20) 🆕</option>
+                    <option value="google-october">October 2026</option>
+                    <option value="google-september">September 2026</option>
+                    <option value="google-august">August 2026</option>
+                    <option value="google-july">July 2026</option>
+                    <option value="google-june">June 2026</option>
+                    <option value="google-may">May 2026</option>
+                    <option value="google-april">April 2026</option>
+                    <option value="google-march">March 2026</option>
+                </select>
             </div>
 
             <!-- ══ VIEW: ALL MONTHS ══ -->
@@ -4449,6 +4481,35 @@
             </div>
             </div>
 
+
+            <!-- ══ VIEW: NOVEMBER 2026 (Nov 1–20) ══ -->
+            <div id="google-november" style="display:none;">
+                <div style="margin-bottom:1.2rem;">
+                    <h2 class="insights-title" style="border-left:4px solid #4285F4;padding-left:1rem;margin-bottom:.3rem;">📅 November 2026 — Nov 1–20</h2>
+                    <p style="font-size:.82rem;color:#A0AEC0;">Nov 1 – Nov 20 · 20 Days · From the Google Ads campaign report and Search keyword report</p>
+                    <div style="background:rgba(251,188,4,0.08);border-left:3px solid #FBBC04;border-radius:0 8px 8px 0;padding:.6rem 1rem;font-size:.78rem;color:#A0AEC0;margin-top:.6rem;">⏳ Month in progress — Nov 1–20 only (20 of 30 days). Figures will change when the full month is exported.</div>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric-card"><div class="metric-header"><div class="metric-icon" style="background:linear-gradient(135deg,#E84718,#C23B10);">💵</div><span class="metric-badge badge-good">Nov Spend</span></div><div class="metric-label">Google Total — Nov 1–20</div><div class="metric-value">₹16,818.62</div><div class="metric-change">Search ₹4,424.25 + PMax ₹12,394.37</div></div>
+                    <div class="metric-card"><div class="metric-header"><div class="metric-icon" style="background:linear-gradient(135deg,#4285F4,#34A853);">🖱️</div><span class="metric-badge badge-excellent">Clicks</span></div><div class="metric-label">Total Clicks — Nov 1–20</div><div class="metric-value">5,411</div><div class="metric-change">Search 572 · PMax 4,839</div></div>
+                    <div class="metric-card"><div class="metric-header"><div class="metric-icon" style="background:linear-gradient(135deg,#EA4335,#FBBC04);">🎯</div><span class="metric-badge badge-average">Store Visits</span></div><div class="metric-label">PMax Store Visits</div><div class="metric-value">586</div><div class="metric-change">₹21.15 cost/visit · ₹11.58 in October</div></div>
+                    <div class="metric-card"><div class="metric-header"><div class="metric-icon" style="background:linear-gradient(135deg,#00C853,#00897B);">🔍</div><span class="metric-badge badge-excellent">Best CTR</span></div><div class="metric-label">Search CTR</div><div class="metric-value">9.57%</div><div class="metric-change">Up from 5.20% in October · ₹7.73 CPC</div></div>
+                </div>
+                <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;margin-bottom:1.5rem;overflow:hidden;">
+                <div style="background:linear-gradient(135deg,rgba(66,133,244,0.18),rgba(66,133,244,0.05));padding:1.2rem 1.5rem;border-bottom:1px solid rgba(66,133,244,0.2);">
+                    <div style="font-size:1rem;font-weight:800;color:#fff;">Google Ads — Nov 1–20 ✅ CSV</div>
+                    <div style="font-size:.78rem;color:#A0AEC0;">4 campaigns · 3 PMax (Choolai, OMR, Rest of Locations) · 1 Search</div>
+                </div>
+                <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table style="width:100%;border-collapse:collapse;font-size:.81rem;min-width:660px;"><thead><tr style="background:rgba(255,255,255,0.03);"><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:left;">Campaign</th><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Type</th><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Impr.</th><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Clicks</th><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">CTR</th><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Conv.</th><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Spend ₹</th><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">CPC / Conv ₹</th></tr></thead><tbody>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.75rem 1rem;text-align:left;color:#E8EAED;font-weight:700;">SearchAd X NextLevelDecor</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">Search</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">5,976</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">572</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;"><span style="color:#00C853;font-weight:700;">9.57%</span></td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">1,398*</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹4,424.25</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹7.73 CPC</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.75rem 1rem;text-align:left;color:#E8EAED;font-weight:700;">Store Visit Choolai</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">PMax</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">20,826</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">1,251</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">6.01%</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;"><span style="color:#00C853;font-weight:700;">214</span></td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹5,093.64</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;"><span style="color:#F44336;font-weight:700;">₹23.80/visit</span></td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.75rem 1rem;text-align:left;color:#E8EAED;font-weight:700;">Updated Store Visit OMR</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">PMax</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">40,128</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">2,102</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">5.24%</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;"><span style="color:#00C853;font-weight:700;">201</span></td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹4,645.51</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;"><span style="color:#FBBC04;font-weight:700;">₹23.11/visit</span></td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.75rem 1rem;text-align:left;color:#E8EAED;font-weight:700;">Store Visit Rest of Locations ⭐</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">PMax</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">23,466</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">1,486</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">6.33%</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;"><span style="color:#00C853;font-weight:700;">171</span></td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹2,655.22</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;"><span style="color:#00C853;font-weight:700;">₹15.53/visit</span></td></tr>
+<tr style="background:rgba(66,133,244,0.07);font-weight:700;border-top:2px solid rgba(66,133,244,0.3);"><td style="padding:.85rem 1rem;text-align:left;color:#fff;">Total (Nov 1–20)</td><td style="padding:.85rem 1rem;text-align:right;color:#00D9C0;"></td><td style="padding:.85rem 1rem;text-align:right;color:#00D9C0;">90,396</td><td style="padding:.85rem 1rem;text-align:right;color:#00D9C0;">5,411</td><td style="padding:.85rem 1rem;text-align:right;color:#00D9C0;">5.99%</td><td style="padding:.85rem 1rem;text-align:right;color:#00D9C0;">1,984</td><td style="padding:.85rem 1rem;text-align:right;color:#00D9C0;">₹16,818.62</td><td style="padding:.85rem 1rem;text-align:right;color:#00D9C0;">₹3.11 CPC</td></tr>
+</tbody></table></div><div style="padding:.7rem 1.2rem;background:rgba(251,188,4,0.06);border-top:1px solid var(--border);font-size:.72rem;color:#A0AEC0;line-height:1.6;">ℹ️ *Search still reports more conversions (1,398.29) than clicks (572), so its conversion action is counting a page-view or engagement goal, not leads — treat it as directional. PMax conversions are store visits. All 4 campaigns are <em>Eligible (Limited)</em>: Search by its bidding strategy and <strong style="color:#FBBC04;">missing enough relevant keywords</strong>; PMax by excluded products (OMR also by a constrained bidding strategy). Phone calls: 0.</div><div style="padding:.85rem 1.2rem;background:rgba(0,0,0,0.15);border-top:1px solid var(--border);"><div style="font-size:.78rem;color:#A0AEC0;line-height:1.7;">Daily spend is slightly lower (₹841/day vs ₹912/day in October), and Search budget is now ₹390/day. <span style="color:#00C853;font-weight:700;">Search improved sharply</span>: CTR 5.20% → 9.57% and AI Max expanded matches fell from 111 clicks to zero, so clicks now come only from your own keywords. <span style="color:#F44336;font-weight:700;">PMax got more expensive</span>: cost per store visit rose from ₹11.58 to ₹21.15 and visits are on pace for about 880 for the month (1,626 in October). Rest of Locations ⭐ is still the cheapest.</div></div>
+            </div>
+                <div style="background:rgba(66,133,244,0.08);border:1px solid rgba(66,133,244,0.35);border-radius:14px;padding:1rem 1.3rem;margin-bottom:1.5rem;font-size:.82rem;color:#A0AEC0;line-height:1.7;">🔑 <strong style="color:#fff;">November keywords:</strong> "laminate sheet designs" (55 clicks), "fluted panel" (41) and "plywood rate per sq ft" (25) led Search this month. See the full top 20 for September, October and November in the <a href="#google-keywords" onclick="var d=document.getElementById('google-keywords');d.open=true;d.scrollIntoView({behavior:'smooth'});return false;" style="color:#4285F4;font-weight:700;">🔑 Search Keywords section</a> at the bottom of this tab.</div>
+            </div>
             <div id="google-october" style="display:none;">
                 <div style="margin-bottom:1.2rem;">
                     <h2 class="insights-title" style="border-left:4px solid #4285F4;padding-left:1rem;margin-bottom:.3rem;">📅 October 2026 — Full Month</h2>
@@ -4493,6 +4554,48 @@
             </div>
             </div>
 
+
+            <!-- ══ SEARCH KEYWORDS (collapsed by default; rendered from script#keyword-data) ══ -->
+            <details id="google-keywords" class="kw-details">
+                <summary>
+                    <span>🔑 Search Keywords — Top 20 by Month</span>
+                    <span class="kw-summary-hint">Sep · Oct · Nov 2026 · click to open</span>
+                </summary>
+                <div class="kw-details-body">
+                <div class="month-picker">
+                <label for="kw-month-select">📅 Keyword month</label>
+                <select id="kw-month-select" class="month-select" style="--accent:#4285F4;"></select>
+            </div>
+            <div id="kw-partial-note" style="display:none;background:rgba(251,188,4,0.08);border-left:3px solid #FBBC04;border-radius:0 8px 8px 0;padding:.6rem 1rem;font-size:.78rem;color:#A0AEC0;margin-bottom:1.2rem;"></div>
+            <div class="metrics-grid" id="kw-cards"></div>
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;margin-bottom:1.5rem;overflow:hidden;">
+                <div style="background:linear-gradient(135deg,rgba(66,133,244,0.18),rgba(52,168,83,0.06));padding:1.2rem 1.5rem;border-bottom:1px solid rgba(66,133,244,0.2);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+                    <div>
+                        <div style="font-size:1rem;font-weight:800;color:#fff;" id="kw-table-title">Top 20 Keywords</div>
+                        <div style="font-size:.78rem;color:#A0AEC0;" id="kw-table-sub"></div>
+                    </div>
+                    <button id="kw-toggle" type="button" style="padding:.5rem 1rem;border-radius:8px;border:1px solid rgba(66,133,244,0.5);background:rgba(66,133,244,0.12);color:#E8EAED;font-size:.8rem;font-weight:600;cursor:pointer;">Show all</button>
+                </div>
+                <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+                    <table style="width:100%;border-collapse:collapse;font-size:.81rem;min-width:820px;">
+                        <thead><tr style="background:rgba(255,255,255,0.03);" id="kw-head"></tr></thead>
+                        <tbody id="kw-body"></tbody>
+                    </table>
+                </div>
+                <div style="padding:.7rem 1.2rem;background:rgba(251,188,4,0.06);border-top:1px solid var(--border);font-size:.72rem;color:#A0AEC0;line-height:1.6;">ℹ️ Clicks, impressions and cost come straight from the Google Ads keyword report. <strong>Conversions</strong> are shown as reported, but the Search campaign's conversion action counts a page-view or engagement goal rather than leads, so read them as directional. Δ compares clicks with the previous month in the store. November covers Nov 1–20 only, so its Δ against a full October leans negative.</div>
+            </div>
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;margin-bottom:1.5rem;overflow:hidden;">
+                <div style="padding:1.1rem 1.5rem;border-bottom:1px solid var(--border);font-size:1rem;font-weight:800;color:#fff;">Clicks by Ad Group</div>
+                <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+                    <table style="width:100%;border-collapse:collapse;font-size:.81rem;min-width:560px;">
+                        <thead><tr style="background:rgba(255,255,255,0.03);" id="kw-ag-head"></tr></thead>
+                        <tbody id="kw-ag-body"></tbody>
+                    </table>
+                </div>
+            </div>
+                </div>
+            </details>
+
         </section>
 
         <!-- ═══════════════════════════════════════════════════════ META ══ -->
@@ -4501,40 +4604,26 @@
         <section id="meta-page" class="page-section">
             <div class="page-header">
                 <h1 class="page-title">Meta Ads Performance</h1>
-                <p class="page-subtitle">WhatsApp Lead Generation · Oct 2025 – Oct 31, 2026</p>
+                <p class="page-subtitle">WhatsApp Lead Generation · Oct 2025 – Nov 20, 2026</p>
                 <p class="page-description">13 campaigns across Choolai, Salem, OMR & Multi-location — all driving
-                    WhatsApp conversations as leads. Updated with October 2026 full-month data.</p>
+                    WhatsApp conversations as leads. Updated with November 2026 data (Nov 1–20) — pick a month from the dropdown.</p>
             </div>
 
             <!-- Month selector tabs -->
-            <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;">
-                <button onclick="showMetaView('meta-all',this)" id="meta-tab-all"
-                    style="padding:.55rem 1.2rem;background:linear-gradient(135deg,#0084FF,#0060CC);border:none;border-radius:8px;color:#fff;cursor:pointer;font-size:.85rem;font-weight:600;white-space:nowrap;">📊
-                    All Months (Oct–Oct)</button>
-                <button onclick="showMetaView('meta-march',this)" id="meta-tab-march"
-                    style="padding:.55rem 1.2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-secondary);cursor:pointer;font-size:.85rem;font-weight:500;white-space:nowrap;">🗓️
-                    March 2026</button>
-                <button onclick="showMetaView('meta-april',this)" id="meta-tab-april"
-                    style="padding:.55rem 1.2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-secondary);cursor:pointer;font-size:.85rem;font-weight:500;white-space:nowrap;">🗓️
-                    April 2026</button>
-                <button onclick="showMetaView('meta-may',this)" id="meta-tab-may"
-                    style="padding:.55rem 1.2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-secondary);cursor:pointer;font-size:.85rem;font-weight:500;white-space:nowrap;">🗓️
-                    May 2026</button>
-                <button onclick="showMetaView('meta-june',this)" id="meta-tab-june"
-                    style="padding:.55rem 1.2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-secondary);cursor:pointer;font-size:.85rem;font-weight:500;white-space:nowrap;">🗓️
-                    June 2026</button>
-                <button onclick="showMetaView('meta-july',this)" id="meta-tab-july"
-                    style="padding:.55rem 1.2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-secondary);cursor:pointer;font-size:.85rem;font-weight:500;white-space:nowrap;">🗓️
-                    July 2026</button>
-                <button onclick="showMetaView('meta-august',this)" id="meta-tab-august"
-                    style="padding:.55rem 1.2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-secondary);cursor:pointer;font-size:.85rem;font-weight:500;white-space:nowrap;">🗓️
-                    August 2026</button>
-                <button onclick="showMetaView('meta-september',this)" id="meta-tab-september"
-                    style="padding:.55rem 1.2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-secondary);cursor:pointer;font-size:.85rem;font-weight:500;white-space:nowrap;">🗓️
-                    September 2026</button>
-                <button onclick="showMetaView('meta-october',this)" id="meta-tab-october"
-                    style="padding:.55rem 1.2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-secondary);cursor:pointer;font-size:.85rem;font-weight:500;white-space:nowrap;">🗓️
-                    October 2026</button>
+            <div class="month-picker">
+                <label for="meta-month-select">📅 Select month</label>
+                <select id="meta-month-select" class="month-select" style="--accent:#0084FF;" onchange="showMetaView(this.value, null)">
+                    <option value="meta-all" selected>📊 All Months (Oct 2025 – Oct 2026)</option>
+                    <option value="meta-november">November 2026 (Nov 1–20) 🆕</option>
+                    <option value="meta-october">October 2026</option>
+                    <option value="meta-september">September 2026</option>
+                    <option value="meta-august">August 2026</option>
+                    <option value="meta-july">July 2026</option>
+                    <option value="meta-june">June 2026</option>
+                    <option value="meta-may">May 2026</option>
+                    <option value="meta-april">April 2026</option>
+                    <option value="meta-march">March 2026</option>
+                </select>
             </div>
 
             <!-- ══ VIEW: ALL MONTHS ══ -->
@@ -6093,6 +6182,42 @@
                 </div>
             </div>
             </div>
+
+            <!-- ══ VIEW: NOVEMBER 2026 (Nov 1–20) ══ -->
+            <div id="meta-november" style="display:none;">
+                <div style="margin-bottom:1.2rem;">
+                    <h2 class="insights-title" style="border-left:4px solid #0084FF;padding-left:1rem;margin-bottom:.3rem;">📅 November 2026 — Nov 1–20</h2>
+                    <p style="font-size:.82rem;color:#A0AEC0;">Nov 1 – Nov 20 · 20 Days · From the Meta Ads Manager export</p>
+                    <div style="background:rgba(251,188,4,0.08);border-left:3px solid #FBBC04;border-radius:0 8px 8px 0;padding:.6rem 1rem;font-size:.78rem;color:#A0AEC0;margin-top:.6rem;">⏳ Month in progress — Nov 1–20 only (20 of 30 days). Figures will change when the full month is exported.</div>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric-card"><div class="metric-header"><div class="metric-icon" style="background:linear-gradient(135deg,#0084FF,#0060CC);">💵</div><span class="metric-badge badge-good">Nov Spend</span></div><div class="metric-label">Meta Total Investment</div><div class="metric-value">₹23,269</div><div class="metric-change">Nov 1–20 · 8 campaigns with spend</div></div>
+                    <div class="metric-card"><div class="metric-header"><div class="metric-icon" style="background:linear-gradient(135deg,#00C853,#00897B);">💬</div><span class="metric-badge badge-excellent">Leads</span></div><div class="metric-label">WhatsApp Conversations</div><div class="metric-value">408</div><div class="metric-change">442 messaging contacts · 345 new</div></div>
+                    <div class="metric-card"><div class="metric-header"><div class="metric-icon" style="background:linear-gradient(135deg,#FBBC04,#F57C00);">🎯</div><span class="metric-badge badge-good">CPR</span></div><div class="metric-label">Cost per Lead</div><div class="metric-value">₹57.03</div><div class="metric-change">₹46.10 in October</div></div>
+                    <div class="metric-card"><div class="metric-header"><div class="metric-icon" style="background:linear-gradient(135deg,#833AB4,#C13584);">👁️</div><span class="metric-badge badge-good">Reach</span></div><div class="metric-label">Impressions</div><div class="metric-value">3.33L</div><div class="metric-change">Reach 2.05L (sum across campaigns)</div></div>
+                </div>
+                <div style="background:rgba(0,132,255,0.08);border:1px solid rgba(0,132,255,0.35);border-radius:14px;padding:1rem 1.3rem;margin-bottom:1.5rem;">
+                    <div style="font-size:.9rem;font-weight:800;color:#fff;margin-bottom:.35rem;">🔄 New campaign structure launched Nov 17–19</div>
+                    <div style="font-size:.8rem;color:#A0AEC0;line-height:1.7;">All earlier lead campaigns were switched off and replaced by four <strong style="color:#0084FF;">NextLevel X RevinTech</strong> campaigns, one per audience: <strong>OMR</strong> (Nov 17), <strong>Choolai</strong>, <strong>Retargeting &amp; Lookalike</strong> and <strong>Rest of Locations</strong> (all Nov 19). In their first days they produced 4 leads on ₹836, which is normal for the learning phase. Judge them on December data.</div>
+                </div>
+                <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;margin-bottom:1.5rem;overflow:hidden;">
+                <div style="background:linear-gradient(135deg,rgba(0,132,255,0.18),rgba(0,132,255,0.05));padding:1.2rem 1.5rem;border-bottom:1px solid rgba(0,132,255,0.2);">
+                    <div style="font-size:1rem;font-weight:800;color:#fff;">Meta Ads — Nov 1–20 ✅ CSV</div>
+                    <div style="font-size:.78rem;color:#A0AEC0;">Campaigns with spend · result = WhatsApp conversation started</div>
+                </div>
+                <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table style="width:100%;border-collapse:collapse;font-size:.81rem;min-width:700px;"><thead><tr style="background:rgba(255,255,255,0.03);"><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:left;">Campaign</th><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Status</th><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Leads</th><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Spend ₹</th><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">CPR ₹</th><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Reach</th><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Impr.</th></tr></thead><tbody>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.75rem 1rem;text-align:left;color:#E8EAED;font-weight:700;">choolai 10-06-2026 Lead X RevinTech</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">Off</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">137</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹8,174.65</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;"><span style="color:#FBBC04;font-weight:700;">₹59.67</span></td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">87,736</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">1,45,263</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.75rem 1rem;text-align:left;color:#E8EAED;font-weight:700;">Custom &amp; Lookalike (Architects &amp; Customers) 07-04</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">Off</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">128</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹5,741.58</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;"><span style="color:#00C853;font-weight:700;">₹44.86</span></td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">33,150</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">59,225</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.75rem 1rem;text-align:left;color:#E8EAED;font-weight:700;">Rest Off Locations 15-06-2026 ⭐</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">Off</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">117</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹3,783.91</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;"><span style="color:#00C853;font-weight:700;">₹32.34</span></td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">36,409</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">59,631</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.75rem 1rem;text-align:left;color:#E8EAED;font-weight:700;">OMR Lead X Tailored Campaign 26-10-2026</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">Off</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">22</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹4,732.40</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;"><span style="color:#F44336;font-weight:700;">₹215.11</span></td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">42,307</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">62,297</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.75rem 1rem;text-align:left;color:#E8EAED;font-weight:700;">🆕 NextLevel X RevinTech | OMR | 17/11</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">Active</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">1</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹291.87</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹291.87</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">2,467</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">2,884</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.75rem 1rem;text-align:left;color:#E8EAED;font-weight:700;">🆕 NextLevel X RevinTech | Choolai | 19/11</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">Active</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">1</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹284.25</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹284.25</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">1,571</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">2,010</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.75rem 1rem;text-align:left;color:#E8EAED;font-weight:700;">🆕 NextLevel X RevinTech | Retargeting &amp; Lookalike | 19/11</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">Active</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">2</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹194.07</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹97.04</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">1,103</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">1,411</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.75rem 1rem;text-align:left;color:#E8EAED;font-weight:700;">🆕 NextLevel X RevinTech | Rest of Locations | 19/11</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">Active</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">0</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹66.24</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">—</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">415</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">470</td></tr>
+<tr style="background:rgba(0,132,255,0.07);font-weight:700;border-top:2px solid rgba(0,132,255,0.3);"><td style="padding:.85rem 1rem;text-align:left;color:#fff;">Total (Nov 1–20)</td><td style="padding:.85rem 1rem;text-align:right;color:#00D9C0;"></td><td style="padding:.85rem 1rem;text-align:right;color:#00D9C0;">408</td><td style="padding:.85rem 1rem;text-align:right;color:#00D9C0;">₹23,268.97</td><td style="padding:.85rem 1rem;text-align:right;color:#00D9C0;">₹57.03</td><td style="padding:.85rem 1rem;text-align:right;color:#00D9C0;">2,05,158</td><td style="padding:.85rem 1rem;text-align:right;color:#00D9C0;">3,33,191</td></tr>
+</tbody></table></div><div style="padding:.85rem 1.2rem;background:rgba(0,0,0,0.15);border-top:1px solid var(--border);"><div style="font-size:.78rem;color:#A0AEC0;line-height:1.7;"><span style="color:#00C853;font-weight:700;">Rest Off Locations</span> was again the cheapest at ₹32.34 per lead, followed by Custom + Lookalike at ₹44.86. <span style="color:#F44336;font-weight:700;">OMR Tailored</span> spent ₹4,732 for 22 leads (₹215 each), the weakest campaign. Overall CPR rose from ₹46.10 in October to ₹57.03, partly because of OMR Tailored and the switch-over to the new campaigns.</div></div>
+            </div>
+            </div>
             <div id="meta-october" style="display:none;">
                 <div style="margin-bottom:1.2rem;">
                     <h2 class="insights-title" style="border-left:4px solid #0084FF;padding-left:1rem;margin-bottom:.3rem;">📅 October 2026 — Full Month</h2>
@@ -7067,18 +7192,22 @@
             </div>
 
             <!-- Instagram Sub-Tabs -->
-            <div style="display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap;">
-                <button class="ig-sub-tab active" data-ig-panel="ig-alltime" onclick="switchIgTab(this,'ig-alltime')" style="padding:.65rem 1.4rem;background:linear-gradient(135deg,#C13584,#833AB4);border:none;border-radius:10px;color:#fff;cursor:pointer;font-weight:600;font-size:.9rem;transition:all .3s ease;">📊 All Time (Oct–Oct)</button>
-                <button class="ig-sub-tab" data-ig-panel="ig-april2026" onclick="switchIgTab(this,'ig-april2026')" style="padding:.65rem 1.4rem;background:rgba(193,53,132,0.15);border:1px solid rgba(193,53,132,0.4);border-radius:10px;color:#C13584;cursor:pointer;font-weight:600;font-size:.9rem;transition:all .3s ease;">📱 April 2026 Boost</button>
-                <button class="ig-sub-tab" data-ig-panel="ig-may2026" onclick="switchIgTab(this,'ig-may2026')" style="padding:.65rem 1.4rem;background:rgba(193,53,132,0.15);border:1px solid rgba(193,53,132,0.4);border-radius:10px;color:#C13584;cursor:pointer;font-weight:600;font-size:.9rem;transition:all .3s ease;">📱 May 2026 Boost</button>
-                <button class="ig-sub-tab" data-ig-panel="ig-june2026" onclick="switchIgTab(this,'ig-june2026')" style="padding:.65rem 1.4rem;background:rgba(193,53,132,0.15);border:1px solid rgba(193,53,132,0.4);border-radius:10px;color:#C13584;cursor:pointer;font-weight:600;font-size:.9rem;transition:all .3s ease;">📱 June 2026 Boost</button>
-                <button class="ig-sub-tab" data-ig-panel="ig-july2026" onclick="switchIgTab(this,'ig-july2026')" style="padding:.65rem 1.4rem;background:rgba(193,53,132,0.15);border:1px solid rgba(193,53,132,0.4);border-radius:10px;color:#C13584;cursor:pointer;font-weight:600;font-size:.9rem;transition:all .3s ease;">📱 July 2026 Boost</button>
-                <button class="ig-sub-tab" data-ig-panel="ig-august2026" onclick="switchIgTab(this,'ig-august2026')" style="padding:.65rem 1.4rem;background:rgba(193,53,132,0.15);border:1px solid rgba(193,53,132,0.4);border-radius:10px;color:#C13584;cursor:pointer;font-weight:600;font-size:.9rem;transition:all .3s ease;">📱 August 2026 Boost</button>
-                <button class="ig-sub-tab" data-ig-panel="ig-september2026" onclick="switchIgTab(this,'ig-september2026')" style="padding:.65rem 1.4rem;background:rgba(193,53,132,0.15);border:1px solid rgba(193,53,132,0.4);border-radius:10px;color:#C13584;cursor:pointer;font-weight:600;font-size:.9rem;transition:all .3s ease;">📱 September 2026 Boost</button>
-                <button class="ig-sub-tab" data-ig-panel="ig-october2026" onclick="switchIgTab(this,'ig-october2026')" style="padding:.65rem 1.4rem;background:rgba(193,53,132,0.15);border:1px solid rgba(193,53,132,0.4);border-radius:10px;color:#C13584;cursor:pointer;font-weight:600;font-size:.9rem;transition:all .3s ease;">📱 October 2026 Boost</button>
+            <div class="month-picker">
+                <label for="ig-month-select">📅 Select month</label>
+                <select id="ig-month-select" class="month-select" style="--accent:#C13584;" onchange="switchIgTab(null, this.value)">
+                    <option value="ig-alltime" selected>📊 All Time (Oct 2025 – Oct 2026)</option>
+                    <option value="ig-november2026">November 2026 (Nov 1–20) 🆕 Boost</option>
+                    <option value="ig-october2026">October 2026 Boost</option>
+                    <option value="ig-september2026">September 2026 Boost</option>
+                    <option value="ig-august2026">August 2026 Boost</option>
+                    <option value="ig-july2026">July 2026 Boost</option>
+                    <option value="ig-june2026">June 2026 Boost</option>
+                    <option value="ig-may2026">May 2026 Boost</option>
+                    <option value="ig-april2026">April 2026 Boost</option>
+                </select>
             </div>
 
-            <div style="background:rgba(0,200,83,0.07);border:1px solid rgba(0,200,83,0.3);border-radius:12px;padding:.75rem 1.1rem;margin-bottom:1.5rem;font-size:.8rem;color:#A0AEC0;">🔎 Google Search Console data for Instagram (Sep + Oct 2026) now has its own tab — <a href="#igsearch" style="color:#00C853;font-weight:700;text-decoration:none;">open Instagram Search →</a></div>
+            <div style="background:rgba(0,200,83,0.07);border:1px solid rgba(0,200,83,0.3);border-radius:12px;padding:.75rem 1.1rem;margin-bottom:1.5rem;font-size:.8rem;color:#A0AEC0;">🔎 Google Search Console data for Instagram (Sep – Nov 2026) now has its own tab — <a href="#igsearch" style="color:#00C853;font-weight:700;text-decoration:none;">open Instagram Search →</a></div>
 
             <!-- ── ALL TIME PANEL ── -->
             <div id="ig-alltime" class="ig-panel" style="display:block;">
@@ -11722,6 +11851,34 @@
             </div>
             </div>
 
+
+            <!-- ── NOVEMBER 2026 PANEL (Nov 1–20) ── -->
+            <div id="ig-november2026" class="ig-panel" style="display:none;">
+                <div style="margin-bottom:1.2rem;">
+                    <h2 class="insights-title" style="border-left:4px solid #C13584;padding-left:1rem;margin-bottom:.3rem;">📅 November 2026 — Nov 1–20</h2>
+                    <p style="font-size:.82rem;color:#A0AEC0;">Nov 1 – Nov 20 · 20 Days · From the Instagram boost export (@nextlevelchennai)</p>
+                    <div style="background:rgba(251,188,4,0.08);border-left:3px solid #FBBC04;border-radius:0 8px 8px 0;padding:.6rem 1rem;font-size:.78rem;color:#A0AEC0;margin-top:.6rem;">⏳ Month in progress — Nov 1–20 only (20 of 30 days). Figures will change when the full month is exported.</div>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric-card"><div class="metric-header"><div class="metric-icon" style="background:linear-gradient(135deg,#C13584,#833AB4);">💰</div><span class="metric-badge badge-good">Nov Spend</span></div><div class="metric-label">Total Spend</div><div class="metric-value">₹3,872.86</div><div class="metric-change">4 boosted assets with spend</div></div>
+                    <div class="metric-card"><div class="metric-header"><div class="metric-icon" style="background:linear-gradient(135deg,#00C853,#00897B);">🎯</div><span class="metric-badge badge-excellent">Results</span></div><div class="metric-label">Total Results</div><div class="metric-value">3,908</div><div class="metric-change">3,008 post interactions + 900 profile visits</div></div>
+                    <div class="metric-card"><div class="metric-header"><div class="metric-icon" style="background:linear-gradient(135deg,#4285F4,#34A853);">👁️</div><span class="metric-badge badge-good">Reach</span></div><div class="metric-label">Reach</div><div class="metric-value">1.49L</div><div class="metric-change">1,83,113 impressions</div></div>
+                    <div class="metric-card"><div class="metric-header"><div class="metric-icon" style="background:linear-gradient(135deg,#FBBC04,#F57C00);">❤️</div><span class="metric-badge badge-excellent">Engagement</span></div><div class="metric-label">Post Engagements</div><div class="metric-value">62,247</div><div class="metric-change">1,247 full video plays · 7 follows</div></div>
+                </div>
+                <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;margin-bottom:1.5rem;overflow:hidden;">
+                <div style="background:linear-gradient(135deg,rgba(193,53,132,0.18),rgba(193,53,132,0.05));padding:1.2rem 1.5rem;border-bottom:1px solid rgba(193,53,132,0.2);">
+                    <div style="font-size:1rem;font-weight:800;color:#fff;">Instagram Boosting — Nov 1–20 ✅ CSV</div>
+                    <div style="font-size:.78rem;color:#A0AEC0;">Boosts with spend · 11 other boosts in the export had no November spend</div>
+                </div>
+                <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table style="width:100%;border-collapse:collapse;font-size:.81rem;min-width:720px;"><thead><tr style="background:rgba(255,255,255,0.03);"><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:left;">Boost</th><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Status</th><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Result</th><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Results</th><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Spend ₹</th><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Cost / Result</th><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Reach</th><th style="padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Engagements</th></tr></thead><tbody>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.75rem 1rem;text-align:left;color:#E8EAED;font-weight:700;">INSTA || October || Long Time Boosting (3-11-2026)</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">Active</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">Post interactions</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">3,008</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹1,983.67</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;"><span style="color:#00C853;font-weight:700;">₹0.66</span></td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">68,709</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">42,039</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.75rem 1rem;text-align:left;color:#E8EAED;font-weight:700;">Two sporting legends. One…</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">Done</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">Profile visits</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">447</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹1,143.12</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹2.56</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">43,335</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">12,278</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.75rem 1rem;text-align:left;color:#E8EAED;font-weight:700;">Two legends. One masterpiece (Tamil)</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">Done</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">Profile visits</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">340</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹567.71</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹1.67</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">24,788</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">5,718</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.75rem 1rem;text-align:left;color:#E8EAED;font-weight:700;">Two legends. One masterpiece (English)</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">Done</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">Profile visits</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">113</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹178.36</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">₹1.58</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">12,099</td><td style="padding:.75rem 1rem;text-align:right;color:#A0AEC0;">2,212</td></tr>
+<tr style="background:rgba(193,53,132,0.07);font-weight:700;border-top:2px solid rgba(193,53,132,0.3);"><td style="padding:.85rem 1rem;text-align:left;color:#fff;">Total (Nov 1–20)</td><td style="padding:.85rem 1rem;text-align:right;color:#00D9C0;"></td><td style="padding:.85rem 1rem;text-align:right;color:#00D9C0;"></td><td style="padding:.85rem 1rem;text-align:right;color:#00D9C0;">3,908</td><td style="padding:.85rem 1rem;text-align:right;color:#00D9C0;">₹3,872.86</td><td style="padding:.85rem 1rem;text-align:right;color:#00D9C0;">₹0.99</td><td style="padding:.85rem 1rem;text-align:right;color:#00D9C0;">1,48,931</td><td style="padding:.85rem 1rem;text-align:right;color:#00D9C0;">62,247</td></tr>
+</tbody></table></div><div style="padding:.85rem 1.2rem;background:rgba(0,0,0,0.15);border-top:1px solid var(--border);"><div style="font-size:.78rem;color:#A0AEC0;line-height:1.7;">The long-running boost delivered most of the engagement at ₹0.66 per interaction. The "Two legends" posts brought 900 profile visits at ₹1.58–₹2.56 each; the Tamil version got three times the visits of the English one for about three times the spend, at a similar cost per visit. Results mix interactions and profile visits, so cost per result is not comparable with earlier months.</div></div>
+            </div>
+            </div>
             <div id="ig-october2026" class="ig-panel" style="display:none;">
                 <div style="margin-bottom:1.2rem;">
                     <h2 class="insights-title" style="border-left:4px solid #C13584;padding-left:1rem;margin-bottom:.3rem;">📅 October 2026 — Full Month</h2>
@@ -11819,7 +11976,7 @@
         <section id="igsearch-page" class="page-section">
             <div class="page-header">
                 <h1 class="page-title">Instagram on Google Search</h1>
-                <p class="page-subtitle">Google Search Console · instagram.com/nextlevelchennai · Sep – Oct 2026</p>
+                <p class="page-subtitle">Google Search Console · instagram.com/nextlevelchennai · Sep – Nov 2026</p>
                 <p class="page-description">How @nextlevelchennai posts, reels and the profile page show up in Google search results — free traffic on top of paid boosting, and separate from Instagram's own in-app insights.</p>
             </div>
 
@@ -11836,21 +11993,63 @@
                 </div>
             </div>
 
-            <div style="display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap;">
-                <button class="gsc-sub-tab" data-gsc-panel="ig-gsc-oct" onclick="switchGscTab(this,'ig-gsc-oct')" style="padding:.65rem 1.4rem;background:linear-gradient(135deg,#C13584,#833AB4);border:none;border-radius:10px;color:#fff;cursor:pointer;font-weight:600;font-size:.9rem;transition:all .3s ease;">📅 October 2026</button>
-                <button class="gsc-sub-tab" data-gsc-panel="ig-gsc" onclick="switchGscTab(this,'ig-gsc')" style="padding:.65rem 1.4rem;background:rgba(193,53,132,0.15);border:1px solid rgba(193,53,132,0.4);border-radius:10px;color:#C13584;cursor:pointer;font-weight:600;font-size:.9rem;transition:all .3s ease;">📅 September 2026</button>
+            <div class="month-picker">
+                <label for="gsc-month-select">📅 Select month</label>
+                <select id="gsc-month-select" class="month-select" style="--accent:#C13584;" onchange="switchGscTab(null, this.value)">
+                    <option value="ig-gsc-nov" selected>November 2026 (Nov 1–19) 🆕</option>
+                    <option value="ig-gsc-oct">October 2026</option>
+                    <option value="ig-gsc">September 2026</option>
+                </select>
             </div>
 
-            <div id="ig-gsc-oct" class="gsc-panel" style="display:block;">
+
+            <div id="ig-gsc-nov" class="gsc-panel" style="display:block;">
+                <div style="margin-bottom:1.2rem;">
+                    <h2 class="insights-title" style="border-left:4px solid #00C853;padding-left:1rem;margin-bottom:.3rem;">📅 November 2026 — Nov 1–19</h2>
+                    <p style="font-size:.82rem;color:#A0AEC0;">Google Search Console · instagram.com/nextlevelchennai · Web search · Nov 1 – Nov 19, 2026</p>
+                    <div style="background:rgba(251,188,4,0.08);border-left:3px solid #FBBC04;border-radius:0 8px 8px 0;padding:.6rem 1rem;font-size:.78rem;color:#A0AEC0;margin-top:.6rem;">⏳ Month in progress — 19 of 30 days. Figures cover Nov 1–19 only.</div>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric-card"><div class="metric-header"><div class="metric-icon">🖱️</div><span class="metric-badge badge-average">Clicks</span></div><div class="metric-label">Clicks from Google</div><div class="metric-value">203</div><div class="metric-change">10.7 clicks a day · daily range 5–16</div></div>
+                    <div class="metric-card"><div class="metric-header"><div class="metric-icon">👁️</div><span class="metric-badge badge-good">Impressions</span></div><div class="metric-label">Search Impressions</div><div class="metric-value">65,352</div><div class="metric-change">About 3,440 impressions a day</div></div>
+                    <div class="metric-card"><div class="metric-header"><div class="metric-icon">📈</div><span class="metric-badge badge-average">CTR</span></div><div class="metric-label">Click-Through Rate</div><div class="metric-value">0.31%</div><div class="metric-change">203 clicks ÷ 65,352 impressions</div></div>
+                    <div class="metric-card"><div class="metric-header"><div class="metric-icon">📍</div><span class="metric-badge badge-excellent">Position</span></div><div class="metric-label">Average Position</div><div class="metric-value">9.5</div><div class="metric-change">8.1 in the first week · 10.9 in the last 7 days</div></div>
+                    <div class="metric-card"><div class="metric-header"><div class="metric-icon">🎬</div><span class="metric-badge badge-excellent">Videos</span></div><div class="metric-label">Shown as Video Results</div><div class="metric-value">151 clicks</div><div class="metric-change">69,257 video-result impressions (counted per result)</div></div>
+                    <div class="metric-card"><div class="metric-header"><div class="metric-icon">📄</div><span class="metric-badge badge-excellent">Coverage</span></div><div class="metric-label">Posts Appearing in Google</div><div class="metric-value">447</div><div class="metric-change">91 drew at least one click · 426 reels, 18 posts</div></div>
+                </div>
+                <div class="charts-container" style="margin-top:0;">
+                    <div class="chart-card full-width">
+                        <div class="chart-header"><div class="chart-title">Daily Clicks and Impressions from Google — November 2026 (Nov 1–19)</div></div>
+                        <div class="chart-wrap"><canvas id="igGscNovDailyChart"></canvas></div>
+                    </div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:1.2rem;">
+                    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:1.2rem 1.4rem;margin-bottom:1.5rem;"><div style="font-size:.95rem;font-weight:800;color:#fff;">🏆 Top 10 pages by clicks</div><div style="font-size:.75rem;color:#A0AEC0;margin:.2rem 0 .9rem;">Opens the post on Instagram</div><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table style="width:100%;border-collapse:collapse;font-size:.8rem;min-width:520px;"><thead><tr style="background:rgba(255,255,255,0.03);"><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:left;">Page</th><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Clicks</th><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Impr.</th><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">CTR</th><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Pos.</th></tr></thead><tbody><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;"><a href="https://www.instagram.com/nextlevelchennai/" target="_blank" rel="noopener" style="color:#E8EAED;text-decoration:none;">Profile page (@nextlevelchennai) ↗</a></td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">28</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">1,504</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">1.86%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">4.48</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;"><a href="https://www.instagram.com/reel/DWljjH0Ddej/" target="_blank" rel="noopener" style="color:#E8EAED;text-decoration:none;">Reel DWljjH0Ddej ↗</a></td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">7</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">3,253</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0.22%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">13.17</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;"><a href="https://www.instagram.com/reel/Dera4SfzaoT/" target="_blank" rel="noopener" style="color:#E8EAED;text-decoration:none;">Reel Dera4SfzaoT ↗</a></td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">7</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">2,699</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0.26%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">6.36</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;"><a href="https://www.instagram.com/reel/DXtsZRNjo4G/" target="_blank" rel="noopener" style="color:#E8EAED;text-decoration:none;">Reel DXtsZRNjo4G ↗</a></td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">7</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">2,585</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0.27%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">8.19</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;"><a href="https://www.instagram.com/reel/DYo6y4rDGAU/" target="_blank" rel="noopener" style="color:#E8EAED;text-decoration:none;">Reel DYo6y4rDGAU ↗</a></td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">6</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">2,995</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0.2%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">10.09</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;"><a href="https://www.instagram.com/reel/DaxZqWtzRjy/" target="_blank" rel="noopener" style="color:#E8EAED;text-decoration:none;">Reel DaxZqWtzRjy ↗</a></td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">6</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">1,345</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0.45%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">8.82</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;"><a href="https://www.instagram.com/reel/DT2TiVjkehX/" target="_blank" rel="noopener" style="color:#E8EAED;text-decoration:none;">Reel DT2TiVjkehX ↗</a></td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">6</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">626</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0.96%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">6.26</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;"><a href="https://www.instagram.com/reel/Df6hkj7E0h3/" target="_blank" rel="noopener" style="color:#E8EAED;text-decoration:none;">Reel Df6hkj7E0h3 ↗</a></td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">6</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">441</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">1.36%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">5.3</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;"><a href="https://www.instagram.com/reel/C7l6gRSSlVI/" target="_blank" rel="noopener" style="color:#E8EAED;text-decoration:none;">Reel C7l6gRSSlVI ↗</a></td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">6</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">394</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">1.52%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">10.14</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;"><a href="https://www.instagram.com/reel/DTkenptj9pj/" target="_blank" rel="noopener" style="color:#E8EAED;text-decoration:none;">Reel DTkenptj9pj ↗</a></td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">5</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">13,393</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0.04%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">5.12</td></tr></tbody></table></div></div>
+                    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:1.2rem 1.4rem;margin-bottom:1.5rem;"><div style="font-size:.95rem;font-weight:800;color:#fff;">🔤 Top search queries by clicks</div><div style="font-size:.75rem;color:#A0AEC0;margin:.2rem 0 .9rem;">Brand searches ("next level …"): 18 clicks from 1,038 impressions</div><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table style="width:100%;border-collapse:collapse;font-size:.8rem;min-width:520px;"><thead><tr style="background:rgba(255,255,255,0.03);"><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:left;">Query</th><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Clicks</th><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Impr.</th><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">CTR</th><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Pos.</th></tr></thead><tbody><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">next level choolai</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">8</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">428</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">1.87%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">4.23</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">acrylic sheet</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">3</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">12,237</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0.02%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">4.91</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">next level chennai</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">3</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">163</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">1.84%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">5.39</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">next level decor</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">3</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">93</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">3.23%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">4.22</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">next level decor choolai photos</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">2</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">11</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">18.18%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">1.27</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">veneer sheet</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">1</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">925</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0.11%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">10.25</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">acrylic sheet shop near me</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">1</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">116</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0.86%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">8.4</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">wood veneer sheets</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">1</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">111</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0.9%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">12.14</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">designer laminates</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">1</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">79</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">1.27%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">15.25</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">korean plywood</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">1</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">48</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">2.08%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">4.33</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">next level decor choolai</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">1</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">37</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">2.7%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">3.46</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">veneer sheet design</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">1</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">36</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">2.78%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">10.17</td></tr></tbody></table></div></div>
+                    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:1.2rem 1.4rem;margin-bottom:1.5rem;"><div style="font-size:.95rem;font-weight:800;color:#fff;">🎯 Missed opportunities</div><div style="font-size:.75rem;color:#A0AEC0;margin:.2rem 0 .9rem;">High-impression queries already on page 1 (position ≤ 10) with CTR under 0.5%</div><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table style="width:100%;border-collapse:collapse;font-size:.8rem;min-width:520px;"><thead><tr style="background:rgba(255,255,255,0.03);"><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:left;">Query</th><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Impr.</th><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Clicks</th><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">CTR</th><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Pos.</th></tr></thead><tbody><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">acrylic sheet</td><td style="padding:.6rem .9rem;text-align:right;color:#FBBC04;">12,237</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">3</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0.02%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">4.91</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">fabric glass</td><td style="padding:.6rem .9rem;text-align:right;color:#FBBC04;">732</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">0</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">7.2</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">fabric laminate</td><td style="padding:.6rem .9rem;text-align:right;color:#FBBC04;">666</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">0</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">9.86</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">veneer</td><td style="padding:.6rem .9rem;text-align:right;color:#FBBC04;">343</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">0</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">9.75</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">fluted</td><td style="padding:.6rem .9rem;text-align:right;color:#FBBC04;">286</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">0</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">9.14</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">alabaster</td><td style="padding:.6rem .9rem;text-align:right;color:#FBBC04;">282</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">0</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">6.15</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">ऐक्रेलिक शीट</td><td style="padding:.6rem .9rem;text-align:right;color:#FBBC04;">275</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">0</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">5.95</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">aluminium profile</td><td style="padding:.6rem .9rem;text-align:right;color:#FBBC04;">257</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">0</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">6.07</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">fabric laminate sheet</td><td style="padding:.6rem .9rem;text-align:right;color:#FBBC04;">211</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">0</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">7.27</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">fabric mica</td><td style="padding:.6rem .9rem;text-align:right;color:#FBBC04;">197</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">0</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">7.18</td></tr></tbody></table></div></div>
+                    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:1.2rem 1.4rem;margin-bottom:1.5rem;"><div style="font-size:.95rem;font-weight:800;color:#fff;">🧱 Demand by product category</div><div style="font-size:.75rem;color:#A0AEC0;margin:.2rem 0 .9rem;">Queries containing each product word (a query can count in more than one)</div><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table style="width:100%;border-collapse:collapse;font-size:.8rem;min-width:460px;"><thead><tr style="background:rgba(255,255,255,0.03);"><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:left;">Category</th><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Queries</th><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Clicks</th><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Impr.</th></tr></thead><tbody><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">Acrylic</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">107</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">6</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">13,605</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">Laminates</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">365</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">8</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">10,517</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">Veneers</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">194</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">5</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">5,988</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">Fabric finishes</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">75</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">3</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">3,317</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">Marble / stone look</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">110</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">1</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">3,247</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">Wall panels</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">88</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">2</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">1,615</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">Louvers</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">27</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">1</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">503</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">Plywood</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">8</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">1</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">179</td></tr></tbody></table></div></div>
+                    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:1.2rem 1.4rem;margin-bottom:1.5rem;"><div style="font-size:.95rem;font-weight:800;color:#fff;">📱 Devices</div><div style="font-size:.75rem;color:#A0AEC0;margin:.2rem 0 .9rem;">Mobile is 79% of clicks</div><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table style="width:100%;border-collapse:collapse;font-size:.8rem;min-width:520px;"><thead><tr style="background:rgba(255,255,255,0.03);"><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:left;">Device</th><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Clicks</th><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Impr.</th><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">CTR</th><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Pos.</th></tr></thead><tbody><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">Mobile</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">161</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">43,515</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0.37%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">7.47</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">Desktop</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">39</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">21,315</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0.18%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">13.49</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">Tablet</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">3</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">522</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0.57%</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">14.34</td></tr></tbody></table></div></div>
+                    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:1.2rem 1.4rem;margin-bottom:1.5rem;"><div style="font-size:.95rem;font-weight:800;color:#fff;">🌍 Top countries</div><div style="font-size:.75rem;color:#A0AEC0;margin:.2rem 0 .9rem;">India drives 77% of clicks</div><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table style="width:100%;border-collapse:collapse;font-size:.8rem;min-width:420px;"><thead><tr style="background:rgba(255,255,255,0.03);"><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:left;">Country</th><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Clicks</th><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">Impr.</th><th style="padding:.6rem .9rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;text-align:right;">CTR</th></tr></thead><tbody><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">India</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">157</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">43,918</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0.36%</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">United States</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">12</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">5,808</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0.21%</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">Singapore</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">3</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">2,680</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0.11%</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">United Kingdom</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">3</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">2,046</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0.15%</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">Saudi Arabia</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">3</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">318</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0.94%</td></tr><tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:.6rem .9rem;text-align:left;color:#E8EAED;">Australia</td><td style="padding:.6rem .9rem;text-align:right;color:#E8EAED;">2</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">1,021</td><td style="padding:.6rem .9rem;text-align:right;color:#A0AEC0;">0.2%</td></tr></tbody></table></div></div>
+                </div>
+                <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:1.1rem 1.4rem;font-size:.8rem;color:#A0AEC0;line-height:1.75;">
+                    <div style="font-size:.95rem;font-weight:800;color:#fff;margin-bottom:.5rem;">What this shows</div>
+                    <p style="margin:0 0 .6rem;">Google sent <strong style="color:#fff;">203 clicks</strong> to the Instagram profile and reels in Nov 1–19 from <strong style="color:#fff;">65,352 impressions</strong>. That is about 10.7 clicks and 3,440 impressions a day, a 0.31% click-through rate at an average position of 9.5: the reels show on page 1, but few searchers click through. Position slipped during the month, from 8.1 in the first week to 10.9 in the last 7 days.</p>
+                    <p style="margin:0 0 .6rem;"><strong style="color:#fff;">Reels still do the work.</strong> 426 of the 447 pages Google showed were reels, and 74% of clicks (151 of 203) came from video results. The profile page was again the top page (28 clicks at 1.86% CTR).</p>
+                    <p style="margin:0 0 .6rem;"><strong style="color:#fff;">Acrylic: a big audience with almost no clicks.</strong> "acrylic sheet" showed the reels 12,237 times at position 4.91 for 3 clicks. Acrylic queries totalled 13,605 impressions and 6 clicks. A reel or post aimed at acrylic sheet buyers, with a clear title, is the biggest opening here.</p>
+                    <p style="margin:0 0 .6rem;"><strong style="color:#fff;">Brand searches still convert best.</strong> "next level choolai" ranks at position 4.23 with 1.87% CTR, and brand queries overall brought 18 clicks. Laminate queries had the most impressions after acrylic (10,517) but brought only 8 clicks.</p>
+                    <p style="margin:0;font-size:.74rem;">Note: Google only lists queries above its privacy threshold, so the query table accounts for 46 of the 203 clicks. Mobile is 79% of clicks; desktop ranks lower (position 13.49 vs 7.47).</p>
+                </div>
+            </div>
+            <div id="ig-gsc-oct" class="gsc-panel" style="display:none;">
                 <div style="margin-bottom:1.2rem;">
                     <h2 class="insights-title" style="border-left:4px solid #00C853;padding-left:1rem;margin-bottom:.3rem;">📅 October 2026 — Full Month</h2>
                     <p style="font-size:.82rem;color:#A0AEC0;">Google Search Console · instagram.com/nextlevelchennai · Web search · Oct 1 – Oct 31, 2026</p>
-                    <div style="background:rgba(0,200,83,0.08);border-left:3px solid #00C853;border-radius:0 8px 8px 0;padding:.6rem 1rem;font-size:.78rem;color:#A0AEC0;margin-top:.6rem;">✅ Second full month of Search Console data for the Instagram profile. This shows how @nextlevelchennai posts and reels appear in Google search results — separate from Instagram's own in-app insights.</div>
+                    <div style="background:rgba(0,200,83,0.08);border-left:3px solid #00C853;border-radius:0 8px 8px 0;padding:.6rem 1rem;font-size:.78rem;color:#A0AEC0;margin-top:.6rem;">✅ Full month of Search Console data for the Instagram profile. This shows how @nextlevelchennai posts and reels appear in Google search results — separate from Instagram's own in-app insights.</div>
                 </div>
                 <div class="metrics-grid">
-                    <div class="metric-card"><div class="metric-header"><div class="metric-icon">🖱️</div><span class="metric-badge badge-excellent">Clicks</span></div><div class="metric-label">Clicks from Google</div><div class="metric-value">497</div><div class="metric-change">−9% vs September (549)</div></div>
-                    <div class="metric-card"><div class="metric-header"><div class="metric-icon">👁️</div><span class="metric-badge badge-excellent">Impressions</span></div><div class="metric-label">Search Impressions</div><div class="metric-value">1,20,057</div><div class="metric-change">+14% vs September (1,04,909)</div></div>
-                    <div class="metric-card"><div class="metric-header"><div class="metric-icon">📈</div><span class="metric-badge badge-average">CTR</span></div><div class="metric-label">Click-Through Rate</div><div class="metric-value">0.41%</div><div class="metric-change">Down from 0.52% in Sep — more impressions, fewer clicks</div></div>
+                    <div class="metric-card"><div class="metric-header"><div class="metric-icon">🖱️</div><span class="metric-badge badge-excellent">Clicks</span></div><div class="metric-label">Clicks from Google</div><div class="metric-value">497</div><div class="metric-change">16.0 clicks a day · daily range 6–27</div></div>
+                    <div class="metric-card"><div class="metric-header"><div class="metric-icon">👁️</div><span class="metric-badge badge-excellent">Impressions</span></div><div class="metric-label">Search Impressions</div><div class="metric-value">1,20,057</div><div class="metric-change">About 3,873 impressions a day</div></div>
+                    <div class="metric-card"><div class="metric-header"><div class="metric-icon">📈</div><span class="metric-badge badge-average">CTR</span></div><div class="metric-label">Click-Through Rate</div><div class="metric-value">0.41%</div><div class="metric-change">497 clicks ÷ 1,20,057 impressions</div></div>
                     <div class="metric-card"><div class="metric-header"><div class="metric-icon">📍</div><span class="metric-badge badge-good">Position</span></div><div class="metric-label">Average Position</div><div class="metric-value">10.0</div><div class="metric-change">Improved to ~8.7 in the last week</div></div>
                     <div class="metric-card"><div class="metric-header"><div class="metric-icon">🎬</div><span class="metric-badge badge-excellent">Videos</span></div><div class="metric-label">Shown as Video Results</div><div class="metric-value">422 clicks</div><div class="metric-change">1,37,425 video-result impressions (counted per result)</div></div>
                     <div class="metric-card"><div class="metric-header"><div class="metric-icon">📄</div><span class="metric-badge badge-excellent">Coverage</span></div><div class="metric-label">Posts Appearing in Google</div><div class="metric-value">477</div><div class="metric-change">134 drew at least one click · 440 reels, 33 posts</div></div>
@@ -11871,10 +12070,10 @@
                 </div>
                 <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:1.1rem 1.4rem;font-size:.8rem;color:#A0AEC0;line-height:1.75;">
                     <div style="font-size:.95rem;font-weight:800;color:#fff;margin-bottom:.5rem;">What this shows</div>
-                    <p style="margin:0 0 .6rem;">Google sent <strong style="color:#fff;">497 clicks</strong> to the Instagram profile and reels in October from <strong style="color:#fff;">1,20,057 impressions</strong>. Impressions rose 14% on September but clicks fell 9%, so CTR slipped from 0.52% to 0.41%. Daily clicks ranged 6–27; the second half of the month was softer (10–20 a day) even as average position improved from ~9.8 in the first week to ~8.7 in the last.</p>
+                    <p style="margin:0 0 .6rem;">Google sent <strong style="color:#fff;">497 clicks</strong> to the Instagram profile and reels in October from <strong style="color:#fff;">1,20,057 impressions</strong>. That is a 0.41% click-through rate, about 16 clicks a day. Daily clicks ranged 6–27; the second half of the month was softer (10–20 a day) even as average position improved from ~9.8 in the first week to ~8.7 in the last.</p>
                     <p style="margin:0 0 .6rem;"><strong style="color:#fff;">Reels still do the work.</strong> 440 of the 477 pages Google showed were reels, and 85% of clicks (422 of 497) came from video results. The profile page (51), DXtsZRNjo4G (34) and DWljjH0Ddej (27) are again the top three; reel DYo6y4rDGAU was shown 13,472 times but drew only 20 clicks.</p>
                     <p style="margin:0 0 .6rem;"><strong style="color:#fff;">Acrylic is a big, untapped audience.</strong> "acrylic sheet" showed the reels 10,578 times at position 4.9 for 1 click; acrylic queries totalled 12,708 impressions and 3 clicks. "veneer sheet(s)" (6,578 impressions, 7 clicks) and "fabric glass" (1,553, 3 clicks) are the other page-1 gaps. Reel titles and cover text that name the product and city (e.g. "Acrylic sheets in Chennai — finishes &amp; price") are the easiest fix.</p>
-                    <p style="margin:0 0 .6rem;"><strong style="color:#fff;">Brand and fabric searches convert best.</strong> "next level choolai" and "next level chennai" rank at positions 3–4 with 1–2% CTR, and "next level decor choolai photos" hit 20% CTR. Laminates (60 clicks) lead; fabric finishes (24 clicks) overtook veneers (19); louvers rose to 10 clicks (from 7 in September), led by "flexible louvers panel" at 2.07% CTR.</p>
+                    <p style="margin:0 0 .6rem;"><strong style="color:#fff;">Brand and fabric searches convert best.</strong> "next level choolai" and "next level chennai" rank at positions 3–4 with 1–2% CTR, and "next level decor choolai photos" hit 20% CTR. Laminates (60 clicks) lead; fabric finishes (24 clicks) overtook veneers (19); louvers drew 10 clicks, led by "flexible louvers panel" at 2.07% CTR.</p>
                     <p style="margin:0;font-size:.74rem;">Note: Google only lists queries above its privacy threshold, so the query table accounts for 149 of the 497 clicks. Mobile is 82% of clicks; desktop ranks much lower (position 16.1 vs 7.0). Outside India, the US (21 clicks) is the only market with meaningful traffic.</p>
                 </div>
             </div>
@@ -14496,13 +14695,37 @@
             <div class="page-header">
                 <h1 class="page-title">Strategy & Roadmap</h1>
                 <p class="page-subtitle">Active Optimisation Plan · Lead Quality Focus</p>
-                <p class="page-description" style="max-width:100%;overflow-wrap:break-word;">Newest planned and active initiatives for Next Level Decor — Meta Ads objective shift and the new Instagram × Google Search Console connection.</p>
+                <p class="page-description" style="max-width:100%;overflow-wrap:break-word;">Newest planned and active initiatives for Next Level Decor — November 2026 Meta campaign revamp, the Google Search campaign split and the Meta objective shift.</p>
             </div>
 
             <!-- ═══ META ADS ═══ -->
             <div style="display:flex;align-items:center;gap:.8rem;margin:0 0 1.2rem;">
                 <div style="width:38px;height:38px;background:linear-gradient(135deg,#0084FF,#0060CC);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">👥</div>
                 <div style="font-size:1.05rem;font-weight:800;color:#fff;">Meta Ads</div>
+            </div>
+
+            <!-- Nov 2026: Campaign revamp (live) -->
+            <div style="background:linear-gradient(135deg,rgba(0,200,83,0.1),rgba(0,200,83,0.03));border:2px solid rgba(0,200,83,0.35);border-radius:14px;padding:1.5rem 1.8rem;margin-bottom:2rem;">
+                <div style="display:flex;align-items:center;gap:.8rem;margin-bottom:.9rem;flex-wrap:wrap;">
+                    <span style="background:#00C853;color:#000;font-size:.7rem;font-weight:800;padding:.3rem .85rem;border-radius:20px;text-transform:uppercase;letter-spacing:.6px;">✅ Live — November 2026</span>
+                    <div style="font-size:.97rem;font-weight:800;color:#fff;">Meta Campaigns Revamped — Tighter Audience Control + New Assets</div>
+                </div>
+                <p style="color:#A0AEC0;font-size:.87rem;line-height:1.8;margin:0 0 1rem;">Meta was rebuilt to narrow targeting down to people more likely to send a genuine enquiry. <strong style="color:#fff;">Audience controls were set at the global (account) level</strong>, and the <strong style="color:#fff;">daily online enquiry data was analysed</strong> to decide which audiences to include and which to exclude. The campaigns were then relaunched with <strong style="color:#fff;">new creative assets</strong>.</p>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;">
+                    <div style="background:rgba(0,0,0,0.25);border-radius:10px;padding:1rem 1.1rem;">
+                        <div style="font-size:.72rem;color:#00C853;font-weight:700;text-transform:uppercase;margin-bottom:.5rem;">✅ What Changed</div>
+                        <div style="font-size:.82rem;color:#A0AEC0;line-height:1.65;"><strong style="color:#fff;">Global-level audience control</strong> applied across campaigns · <strong style="color:#fff;">Inclusion and exclusion audiences</strong> built from the daily online enquiry data · targeting narrowed further than before</div>
+                    </div>
+                    <div style="background:rgba(0,0,0,0.25);border-radius:10px;padding:1rem 1.1rem;">
+                        <div style="font-size:.72rem;color:#0084FF;font-weight:700;text-transform:uppercase;margin-bottom:.5rem;">🚀 Campaigns & Assets Live</div>
+                        <div style="font-size:.82rem;color:#A0AEC0;line-height:1.65;">Earlier lead campaigns switched off. Four new <strong style="color:#fff;">NextLevel X RevinTech</strong> campaigns launched: <strong style="color:#fff;">OMR</strong> (Nov 17), <strong style="color:#fff;">Choolai</strong>, <strong style="color:#fff;">Retargeting &amp; Lookalike</strong> and <strong style="color:#fff;">Rest of Locations</strong> (Nov 19), each with new assets</div>
+                    </div>
+                    <div style="background:rgba(0,0,0,0.25);border-radius:10px;padding:1rem 1.1rem;">
+                        <div style="font-size:.72rem;color:#FFB300;font-weight:700;text-transform:uppercase;margin-bottom:.5rem;">⏳ Learning Phase</div>
+                        <div style="font-size:.82rem;color:#A0AEC0;line-height:1.65;">First days (to Nov 20): <strong style="color:#fff;">4 leads on ₹836</strong> — normal while Meta learns the new audiences. Expect cost per lead to settle over the next 1–2 weeks</div>
+                    </div>
+                </div>
+                <div style="margin-top:.9rem;background:rgba(0,200,83,0.06);border-left:3px solid #00C853;border-radius:0 8px 8px 0;padding:.7rem 1rem;font-size:.83rem;color:#A0AEC0;"><strong style="color:#00C853;">What to watch:</strong> cost per lead and lead quality (sales-team follow-up) for each of the four new campaigns through December, before shifting budget between them.</div>
             </div>
 
             <!-- Change 7: Objective Shift — Leads Through Messaging -->
@@ -14529,33 +14752,34 @@
                 <div style="margin-top:.9rem;background:rgba(0,132,255,0.06);border-left:3px solid #0084FF;border-radius:0 8px 8px 0;padding:.7rem 1rem;font-size:.83rem;color:#A0AEC0;"><strong style="color:#0084FF;">Rollout plan:</strong> Switch <strong style="color:#fff;">Choolai first</strong> (Chennai-only geo + leads-through-messaging objective) while OMR/Rest of Locations continue on the current "conversations" objective as a control group. Track CPR and lead count through the learning phase (~1–2 weeks), then compare lead quality via sales-team follow-up outcomes before rolling the same setup out to the remaining Chennai campaigns.</div>
             </div>
 
-            <!-- ═══ INSTAGRAM ═══ -->
+            <!-- ═══ GOOGLE ADS ═══ -->
             <div style="display:flex;align-items:center;gap:.8rem;margin:0 0 1.2rem;">
-                <div style="width:38px;height:38px;background:linear-gradient(135deg,#C13584,#833ab4);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">📱</div>
-                <div style="font-size:1.05rem;font-weight:800;color:#fff;">Instagram</div>
+                <div style="width:38px;height:38px;background:linear-gradient(135deg,#4285F4,#34A853);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">🔍</div>
+                <div style="font-size:1.05rem;font-weight:800;color:#fff;">Google Ads</div>
             </div>
 
-            <!-- Instagram Connected to Search Console -->
-            <div style="background:linear-gradient(135deg,rgba(0,200,83,0.1),rgba(0,200,83,0.03));border:2px solid rgba(0,200,83,0.35);border-radius:14px;padding:1.5rem 1.8rem;">
+            <!-- Nov 2026: Search campaign split (planned) -->
+            <div style="background:linear-gradient(135deg,rgba(66,133,244,0.1),rgba(66,133,244,0.03));border:2px solid rgba(66,133,244,0.35);border-radius:14px;padding:1.5rem 1.8rem;margin-bottom:2rem;">
                 <div style="display:flex;align-items:center;gap:.8rem;margin-bottom:.9rem;flex-wrap:wrap;">
-                    <span style="background:#00C853;color:#000;font-size:.7rem;font-weight:800;padding:.3rem .85rem;border-radius:20px;text-transform:uppercase;letter-spacing:.6px;">🔗 Connected</span>
-                    <div style="font-size:.97rem;font-weight:800;color:#fff;">Instagram Now Linked to Google Search Console — New Analysis Channel</div>
+                    <span style="background:#4285F4;color:#fff;font-size:.7rem;font-weight:800;padding:.3rem .85rem;border-radius:20px;text-transform:uppercase;letter-spacing:.6px;">🗓️ Planned — Last Week of November</span>
+                    <div style="font-size:.97rem;font-weight:800;color:#fff;">Search Campaign Split — Own Budget for Low-Performing Ad Groups</div>
                 </div>
-                <p style="color:#A0AEC0;font-size:.87rem;line-height:1.8;margin:0 0 1rem;">The Instagram property has been added as a new source in <strong style="color:#fff;">Google Search Console</strong>, alongside the website. This is separate from Instagram's own native insights — GSC will surface how Instagram content and profile links get discovered and referenced through Google's index over time. Going forward, this becomes an additional analysis input on top of Meta's engagement metrics, not a replacement for them.</p>
+                <p style="color:#A0AEC0;font-size:.87rem;line-height:1.8;margin:0 0 1rem;">Today one Search campaign carries all seven ad groups on one daily budget (₹390/day), so the ad groups that already win clicks take most of the spend. The plan is to <strong style="color:#fff;">split it into two Search campaigns</strong>, so the <strong style="color:#fff;">low-performing ad groups get a budget of their own</strong> and a fair chance to deliver.</p>
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;">
                     <div style="background:rgba(0,0,0,0.25);border-radius:10px;padding:1rem 1.1rem;">
-                        <div style="font-size:.72rem;color:#00C853;font-weight:700;text-transform:uppercase;margin-bottom:.5rem;">✅ What's Done</div>
-                        <div style="font-size:.82rem;color:#A0AEC0;line-height:1.65;">Instagram added as a new property type in Google Search Console (alongside Website, TikTok, X, YouTube options) — connection is live</div>
+                        <div style="font-size:.72rem;color:#4285F4;font-weight:700;text-transform:uppercase;margin-bottom:.5rem;">📋 The Plan</div>
+                        <div style="font-size:.82rem;color:#A0AEC0;line-height:1.65;">Split the current Search campaign in two · move the low-performing ad groups into the new campaign with a <strong style="color:#fff;">separate budget</strong> · keep the strong ad groups on the existing campaign</div>
                     </div>
                     <div style="background:rgba(0,0,0,0.25);border-radius:10px;padding:1rem 1.1rem;">
-                        <div style="font-size:.72rem;color:#00C853;font-weight:700;text-transform:uppercase;margin-bottom:.5rem;">✅ Status — Data Live</div>
-                        <div style="font-size:.82rem;color:#A0AEC0;line-height:1.65;">September 2026: 549 clicks, 1,04,909 impressions, avg position 9.7 — 446 posts/reels appearing in Google</div>
+                        <div style="font-size:.72rem;color:#00C853;font-weight:700;text-transform:uppercase;margin-bottom:.5rem;">✅ Keywords &amp; Search Terms Finalised</div>
+                        <div style="font-size:.82rem;color:#A0AEC0;line-height:1.65;"><strong style="color:#fff;">Keywords and search terms analysed</strong> and the final lists set for both campaigns, ready to go live with the launch</div>
                     </div>
                     <div style="background:rgba(0,0,0,0.25);border-radius:10px;padding:1rem 1.1rem;">
-                        <div style="font-size:.72rem;color:#0084FF;font-weight:700;text-transform:uppercase;margin-bottom:.5rem;">📋 Next Steps</div>
-                        <div style="font-size:.82rem;color:#A0AEC0;line-height:1.65;">Done — see Instagram → Google Search (Sep). Next: name the product clearly in reel captions and on-screen text to convert high-impression queries like "veneer sheet" (4,403 impressions, 2 clicks)</div>
+                        <div style="font-size:.72rem;color:#FFB300;font-weight:700;text-transform:uppercase;margin-bottom:.5rem;">📊 Why — Nov 1–20 Clicks by Ad Group</div>
+                        <div style="font-size:.82rem;color:#A0AEC0;line-height:1.65;">Louvers <strong style="color:#fff;">194</strong> · Plywood <strong style="color:#fff;">134</strong> · Laminates <strong style="color:#fff;">122</strong> · Generic Phrase <strong style="color:#fff;">49</strong> · Competitors <strong style="color:#fff;">43</strong> · Exact Match Generic <strong style="color:#fff;">24</strong> · Veneer <strong style="color:#fff;">6</strong> — the top three take 79% of clicks</div>
                     </div>
                 </div>
+                <div style="margin-top:.9rem;background:rgba(66,133,244,0.06);border-left:3px solid #4285F4;border-radius:0 8px 8px 0;padding:.7rem 1rem;font-size:.83rem;color:#A0AEC0;"><strong style="color:#4285F4;">Launch:</strong> last week of November 2026. Results will show in the December data — see Google Ads → 🔑 Search Keywords for the keyword view by month.</div>
             </div>
 
         </section>
@@ -15270,8 +15494,8 @@
             mkChart('platformInvestmentChart', {
                 type: 'doughnut',
                 data: {
-                    labels: ['Meta Ads (₹5,40,539)', 'Google Ads (₹3,84,968)', 'Instagram (₹92,818)', 'ChatGPT Ads (₹32,464)'],
-                    datasets: [{ data: [540538.62, 384967.6, 92817.64, 32464.48], backgroundColor: [CC.meta, CC.google_blue, CC.instagram, '#10A37F'], borderWidth: 0, hoverOffset: 0 }]
+                    labels: ['Meta Ads (₹5,63,808)', 'Google Ads (₹4,01,786)', 'Instagram (₹96,690)', 'ChatGPT Ads (₹32,464)'],
+                    datasets: [{ data: [563807.59, 401786.22, 96690.50, 32464.48], backgroundColor: [CC.meta, CC.google_blue, CC.instagram, '#10A37F'], borderWidth: 0, hoverOffset: 0 }]
                 },
                 options: donutOpts({ cutout: '60%', tooltipCb: { label: function (c) { return ' ' + c.label; } } })
             });
@@ -15279,8 +15503,8 @@
             mkChart('platformEfficiencyChart', {
                 type: 'bar',
                 data: {
-                    labels: ['Meta Ads (per lead)', 'PMax (per store visit)', 'Google Search (per click)', 'ChatGPT Ads (per click)', 'Instagram (per result)'],
-                    datasets: [{ label: 'Cost Per Result (₹)', data: [46.10, 11.58, 6.53, 4.96, 0.54], backgroundColor: [CC.meta, CC.google, CC.google_blue, '#10A37F', CC.instagram], borderRadius: 8 }]
+                    labels: ['Meta Ads (per lead)', 'PMax (per store visit)', 'Google Search (per click)', 'ChatGPT Ads (per click, Oct)', 'Instagram (per result)'],
+                    datasets: [{ label: 'Cost Per Result (₹)', data: [57.03, 21.15, 7.73, 4.96, 0.99], backgroundColor: [CC.meta, CC.google, CC.google_blue, '#10A37F', CC.instagram], borderRadius: 8 }]
                 },
                 options: {
                     responsive: true, maintainAspectRatio: false,
@@ -15292,12 +15516,12 @@
             mkChart('monthlySpendChart', {
                 type: 'bar',
                 data: {
-                    labels: ["Oct '25", "Nov '25", "Dec '25", "Jan '26", "Feb '26", "Mar '26", "Apr '26", "May '26", "Jun '26", "Jul '26", "Aug '26", "Sep '26", "Oct '26"],
+                    labels: ["Oct '25", "Nov '25", "Dec '25", "Jan '26", "Feb '26", "Mar '26", "Apr '26", "May '26", "Jun '26", "Jul '26", "Aug '26", "Sep '26", "Oct '26", "Nov '26 (1–20)"],
                     datasets: [
-                        { label: 'Meta Ads', data: [33452, 24947, 45256, 40180, 34543, 40671, 44977, 59696, 48840, 49740, 38604, 39663, 39969], backgroundColor: CC.meta, borderRadius: 4 },
-                        { label: 'Google Ads', data: [27363, 28070, 34947, 28074, 30953, 30150, 32013, 38188, 26648, 25706, 26751, 27832, 28273], backgroundColor: CC.google_blue, borderRadius: 4 },
-                        { label: 'Instagram', data: [3260, 3552, 6025, 7634, 6814, 5337, 6261, 12282, 9326, 5254, 4899, 11443, 3961], backgroundColor: CC.instagram, borderRadius: 4 },
-                        { label: 'ChatGPT Ads', data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3344, 29120], backgroundColor: '#10A37F', borderRadius: 4 }
+                        { label: 'Meta Ads', data: [33452, 24947, 45256, 40180, 34543, 40671, 44977, 59696, 48840, 49740, 38604, 39663, 39969, 23269], backgroundColor: CC.meta, borderRadius: 4 },
+                        { label: 'Google Ads', data: [27363, 28070, 34947, 28074, 30953, 30150, 32013, 38188, 26648, 25706, 26751, 27832, 28273, 16819], backgroundColor: CC.google_blue, borderRadius: 4 },
+                        { label: 'Instagram', data: [3260, 3552, 6025, 7634, 6814, 5337, 6261, 12282, 9326, 5254, 4899, 11443, 3961, 3873], backgroundColor: CC.instagram, borderRadius: 4 },
+                        { label: 'ChatGPT Ads', data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3344, 29120, 0], backgroundColor: '#10A37F', borderRadius: 4 }
                     ]
                 },
                 options: {
@@ -15379,7 +15603,7 @@
         // ═══════════════════════════════════════════════════════════════════
         // ── Meta view tab switcher ──
         function showMetaView(viewId, btn) {
-            ['meta-all', 'meta-march', 'meta-april', 'meta-may', 'meta-june', 'meta-july', 'meta-august', 'meta-september', 'meta-october', 'meta-oct-feb', 'meta-all-detail'].forEach(function (id) {
+            ['meta-all', 'meta-march', 'meta-april', 'meta-may', 'meta-june', 'meta-july', 'meta-august', 'meta-september', 'meta-october', 'meta-november', 'meta-oct-feb', 'meta-all-detail'].forEach(function (id) {
                 var el = document.getElementById(id);
                 if (el) el.style.display = 'none';
             });
@@ -15551,6 +15775,21 @@
             });
         }
         var igGscOctInit = false;
+        var igGscNovInit = false;
+        function initIgGscNovChart() {
+            mkChart('igGscNovDailyChart', {
+                type: 'bar',
+                data: { labels: ["11-01", "11-02", "11-03", "11-04", "11-05", "11-06", "11-07", "11-08", "11-09", "11-10", "11-11", "11-12", "11-13", "11-14", "11-15", "11-16", "11-17", "11-18", "11-19"], datasets: [
+                    { type: 'line', label: 'Clicks', data: [14, 14, 10, 10, 15, 7, 6, 8, 16, 5, 11, 9, 9, 9, 11, 11, 9, 15, 14], borderColor: '#00C853', backgroundColor: '#00C853', tension: 0.3, pointRadius: 3, yAxisID: 'y' },
+                    { type: 'bar', label: 'Impressions', data: [3807, 4744, 3962, 4468, 4116, 3598, 2875, 2516, 2826, 3211, 3475, 3250, 2686, 2585, 2432, 3862, 3452, 4379, 3108], backgroundColor: 'rgba(193,53,132,0.45)', borderRadius: 4, yAxisID: 'y1' }
+                ] },
+                options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+                    plugins: { legend: { position: 'top', labels: { color: '#E8EAED' } }, tooltip: tt() },
+                    scales: { y: { beginAtZero: true, grid: GRID, ticks: { color: '#A0AEC0' }, title: { display: true, text: 'Clicks', color: '#00C853' } },
+                              y1: { beginAtZero: true, position: 'right', grid: { display: false }, ticks: { color: '#A0AEC0' }, title: { display: true, text: 'Impressions', color: '#C13584' } },
+                              x: { grid: { display: false }, ticks: { color: '#E8EAED', maxRotation: 0, autoSkip: true } } } }
+            });
+        }
         function initIgGscOctChart() {
             mkChart('igGscOctDailyChart', {
                 type: 'bar',
@@ -15570,14 +15809,18 @@
             document.querySelectorAll('.gsc-sub-tab').forEach(function (b) {
                 b.style.background = 'rgba(193,53,132,0.15)'; b.style.color = '#C13584'; b.style.border = '1px solid rgba(193,53,132,0.4)';
             });
-            btn.style.background = 'linear-gradient(135deg,#C13584,#833AB4)'; btn.style.color = '#fff'; btn.style.border = 'none';
+            if (btn) { btn.style.background = 'linear-gradient(135deg,#C13584,#833AB4)'; btn.style.color = '#fff'; btn.style.border = 'none'; }
             document.querySelectorAll('.gsc-panel').forEach(function (p) { p.style.display = 'none'; });
             var t = document.getElementById(panelId); if (t) t.style.display = 'block';
             if (panelId === 'ig-gsc' && !igGscInit) { igGscInit = true; setTimeout(initIgGscChart, 80); }
             if (panelId === 'ig-gsc-oct' && !igGscOctInit) { igGscOctInit = true; setTimeout(initIgGscOctChart, 80); }
+            if (panelId === 'ig-gsc-nov' && !igGscNovInit) { igGscNovInit = true; setTimeout(initIgGscNovChart, 80); }
         }
         function openIgSearchPage() {
-            if (!igGscOctInit) { igGscOctInit = true; setTimeout(initIgGscOctChart, 80); }
+            var sel = document.getElementById('gsc-month-select');
+            var id = sel ? sel.value : 'ig-gsc-nov';
+            if (id === 'ig-gsc-nov' && !igGscNovInit) { igGscNovInit = true; setTimeout(initIgGscNovChart, 80); }
+            if (id === 'ig-gsc-oct' && !igGscOctInit) { igGscOctInit = true; setTimeout(initIgGscOctChart, 80); }
         }
         function switchIgTab(btn, panelId) {
             // Toggle active tab styles
@@ -15587,10 +15830,12 @@
                 b.style.border = '1px solid rgba(193,53,132,0.4)';
                 b.classList.remove('active');
             });
-            btn.style.background = 'linear-gradient(135deg,#C13584,#833AB4)';
-            btn.style.color = '#fff';
-            btn.style.border = 'none';
-            btn.classList.add('active');
+            if (btn) {
+                btn.style.background = 'linear-gradient(135deg,#C13584,#833AB4)';
+                btn.style.color = '#fff';
+                btn.style.border = 'none';
+                btn.classList.add('active');
+            }
 
             // Toggle panels
             document.querySelectorAll('.ig-panel').forEach(function(p) { p.style.display = 'none'; });
@@ -16008,7 +16253,7 @@
         // GOOGLE TAB SWITCHER
         // ═══════════════════════════════════════════════════════════════════
         function showGoogleView(viewId, btn) {
-            ['google-all', 'google-march', 'google-april', 'google-may', 'google-june', 'google-july', 'google-august', 'google-september', 'google-october', 'google-oct-feb'].forEach(function (id) {
+            ['google-all', 'google-march', 'google-april', 'google-may', 'google-june', 'google-july', 'google-august', 'google-september', 'google-october', 'google-november', 'google-oct-feb'].forEach(function (id) {
                 var el = document.getElementById(id);
                 if (el) el.style.display = 'none';
             });
@@ -16410,13 +16655,103 @@
 
     </script>
 
+    <!-- ═══════════════════════════════════════════════════════════════════
+         KEYWORD DATA STORE
+         One entry per month from the Google Ads "Search keyword report" CSV.
+         keywords: [keyword, match, adGroup, impr, clicks, cost, conv] — only keywords with ≥1 click.
+         To add a month: append an object to "months" (newest first) in the same shape.
+         ═══════════════════════════════════════════════════════════════════ -->
+    <script type="application/json" id="keyword-data">{"source":"Google Ads → Search keyword report (campaign: SearchAd X NextLevelDecor)","fields":["keyword","match","adGroup","impr","clicks","cost","conv"],"months":[{"key":"2026-11","label":"November 2026","period":"Nov 1–20, 2026","partial":true,"campaignClicks":572,"campaignCost":4424.25,"campaignImpr":5976,"aiMaxClicks":0,"keywords":[["laminate sheet designs","Phrase","Laminates Ad group",438,55,517.6,165.58],["fluted panel","Phrase","Louvers",427,41,341.46,103.33],["plywood rate per sq ft","Phrase","Plywood",241,25,127.77,32.17],["merino laminates","Exact","Competitors",88,23,232.51,59.51],["interior wall cladding panels","Phrase","Louvers",262,23,213.14,49.0],["plywood price","Exact","Plywood",281,21,99.33,28.0],["decorative laminate sheet price","Phrase","Laminates Ad group",108,17,152.79,42.0],["pvc wall panel","Phrase","Louvers",194,17,111.02,36.0],["water proof plywood","Phrase","Plywood",182,16,115.88,54.93],["plywood price per sq ft","Phrase","Plywood",90,13,72.8,16.0],["wall panel chennai","Phrase","Louvers",75,12,95.82,67.96],["louvers panel","Phrase","Louvers",176,12,89.3,28.96],["plywood brands in india","Phrase","Plywood",168,11,44.38,15.95],["merino laminates price","Phrase","Competitors",44,10,93.59,35.67],["sunmica decorative laminates","Phrase","Laminates Ad group",52,10,74.79,29.0],["laminate sheets online","Phrase","Laminates Ad group",130,9,73.43,27.5],["18mm plywood","Phrase","Plywood",106,9,51.16,17.95],["waterproof plywood price","Phrase","Plywood",69,9,43.35,13.0],["laminate dealer","Phrase","Exact Match X Generic",80,8,76.33,21.19],["wall panel","Exact","Louvers",144,8,76.1,27.0],["fluted panel chennai","Phrase","Louvers",53,8,48.99,9.0],["hardwood plywood","Phrase","Plywood",37,8,44.91,4.99],["decorative laminates price","Phrase","Laminates Ad group",70,7,85.52,29.8],["feature wall panel design","Phrase","Louvers",74,7,79.65,15.02],["laminates for wardrobe","Phrase","Laminates Ad group",44,7,66.04,21.5],["laminate sheet catalogue","Phrase","Laminates Ad group",22,7,59.83,20.5],["wpc wall panel in chennai","Phrase","Louvers",22,6,66.82,15.03],["designer wall cladding","Phrase","Generic Pharse Match",55,6,60.37,27.62],["wall panels for living room","Phrase","Louvers",34,6,56.02,19.0],["virgo laminates","Exact","Competitors",28,6,55.99,10.0],["wpc wall panel price","Phrase","Louvers",100,6,47.47,9.0],["pvc wall panel design","Phrase","Louvers",42,6,41.05,11.0],["interior material store chennai","Phrase","Generic Pharse Match",78,6,37.14,18.5],["next level decor","Exact","Generic Pharse Match",21,6,28.66,23.13],["plywood supplier for contractors","Phrase","Plywood",32,6,27.66,7.19],["wall decor sheets","Exact","Generic Pharse Match",66,5,46.47,24.0],["plywood brands","Phrase","Generic Pharse Match",41,5,44.78,10.0],["laminated plywood","Phrase","Plywood",55,5,43.8,38.17],["wpc panels in chennai","Phrase","Louvers",14,5,25.14,7.99],["louvers panel for wall","Phrase","Exact Match X Generic",24,4,51.28,24.0],["buy veneer sheets online","Phrase","Veneer",48,4,45.21,9.0],["pvc panel design for room","Phrase","Generic Pharse Match",34,4,26.83,4.5],["plywood 8x4 price","Phrase","Plywood",95,4,20.77,10.0],["wall panel shop near me","Phrase","Louvers",19,4,17.0,5.24],["laminate store chennai","Phrase","Generic Pharse Match",28,4,15.86,1.0],["plywoods in chennai","Phrase","Generic Pharse Match",38,4,11.21,5.83],["fluted panel in chennai","Phrase","Louvers",40,4,8.47,6.0],["wall cladding panels","Phrase","Louvers",33,3,31.67,10.98],["interior wall panel design","Phrase","Louvers",32,3,28.15,9.0],["marble finish laminate","Phrase","Laminates Ad group",15,3,26.22,6.0],["kitchen cabinet laminate","Phrase","Laminates Ad group",21,3,22.49,4.05],["plywood shop near me","Phrase","Generic Pharse Match",66,3,17.57,2.0],["wpc panels for walls","Phrase","Exact Match X Generic",17,3,16.35,13.0],["wood veneer sheets","Phrase","Veneer",28,2,24.0,3.0],["charcoal louvers","Exact","Louvers",46,2,23.47,4.0],["tv unit wall panel","Phrase","Louvers",9,2,21.58,5.0],["wpc panel","Exact","Louvers",61,2,21.5,4.0],["3d wall panel price","Exact","Exact Match X Generic",1,2,17.48,3.0],["decorative wall cladding","Phrase","Louvers",16,2,17.18,3.0],["exterior louver panels","Phrase","Louvers",9,2,16.84,14.0],["pre laminated plywood","Phrase","Plywood",7,2,13.77,2.0],["charcoal panel price","Phrase","Louvers",34,2,12.29,3.0],["wpc louvers","Exact","Louvers",4,2,11.5,8.0],["Laminates in chennai","Phrase","Generic Pharse Match",22,2,9.2,0.0],["spaces plywood veneers & laminates","Exact","Competitors",5,2,5.91,0.0],["plywood dealer chennai","Exact","Exact Match X Generic",6,2,5.0,0.0],["digital printed laminate","Exact","Laminates Ad group",8,1,22.5,7.0],["pvc louvers","Phrase","Louvers",36,1,11.04,1.0],["pvc fluted panel","Exact","Exact Match X Generic",9,1,10.95,0.97],["mdf dealer","Phrase","Generic Pharse Match",25,1,10.5,1.0],["interior wall decoration panel","Phrase","Louvers",9,1,10.32,2.94],["laminated plywood panels","Phrase","Generic Pharse Match",37,1,9.93,1.0],["12mm plywood","Phrase","Plywood",11,1,9.58,1.0],["marble wall panel design","Phrase","Louvers",37,1,9.15,3.0],["pvc wall panels price per sqft near me","Phrase","Generic Pharse Match",1,1,8.92,3.0],["pvc louvers panel","Phrase","Louvers",3,1,8.69,2.0],["bwr plywood","Phrase","Plywood",6,1,8.68,1.0],["textured laminate sheet","Phrase","Laminates Ad group",17,1,8.16,1.0],["acrylic laminate sheet","Exact","Exact Match X Generic",8,1,8.13,1.0],["wall louvers price","Phrase","Louvers",18,1,7.68,1.0],["pvc wall panel price","Exact","Louvers",35,1,7.64,1.0],["advance decorative laminates","Exact","Laminates Ad group",7,1,7.16,2.0],["louvers for wall","Exact","Louvers",3,1,7.06,3.0],["decorative wooden panels for walls","Phrase","Louvers",32,1,6.45,0.0],["bhawani plywood and laminates","Exact","Competitors",2,1,6.02,2.0],["mdf plywood","Exact","Plywood",18,1,5.45,1.0],["marine grade plywood price","Phrase","Plywood",54,1,5.09,1.5],["ultra veneers & boards private limited","Exact","Competitors",3,1,4.74,1.0],["marine plywood","Phrase","Plywood",15,1,4.55,1.0],["wpc panel price per sq ft","Phrase","Louvers",13,1,4.47,1.5],["high gloss laminates","Phrase","Laminates Ad group",18,1,4.45,0.67],["decorative pvc panel","Phrase","Exact Match X Generic",14,1,4.21,2.0],["interior decor shop near me","Exact","Exact Match X Generic",6,1,1.81,0.0],["plywood dealer near me","Exact","Exact Match X Generic",13,1,1.78,2.0],["wall cladding near me","Phrase","Generic Pharse Match",20,1,1.47,1.0]]},{"key":"2026-10","label":"October 2026","period":"Oct 1–31, 2026","partial":false,"campaignClicks":1448,"campaignCost":9450.04,"campaignImpr":27848,"aiMaxClicks":423,"keywords":[["laminate sheet designs","Phrase","Laminates Ad group",561,86,877.48,268.35],["merino laminates","Exact","Competitors",193,60,639.16,190.0],["fluted panel","Phrase","Louvers",580,52,373.61,86.67],["plywood rate per sq ft","Phrase","Plywood",355,41,265.59,63.5],["pvc wall panel","Phrase","Louvers",412,28,191.93,62.0],["plywood price","Exact","Plywood",310,27,156.91,52.33],["decorative laminate sheet price","Phrase","Laminates Ad group",145,26,236.23,68.22],["interior wall cladding panels","Phrase","Louvers",297,24,204.81,53.0],["interior wall panel design","Phrase","Louvers",159,18,95.51,27.0],["decorative laminates price","Phrase","Laminates Ad group",84,17,91.57,26.44],["laminate dealer","Phrase","Exact Match X Generic",141,17,77.12,28.15],["merino laminates price","Phrase","Competitors",98,15,158.4,35.77],["designer wall cladding","Phrase","Generic Pharse Match",340,15,125.88,35.0],["louvers panel","Phrase","Louvers",217,14,126.61,28.33],["laminate sheets online","Phrase","Laminates Ad group",210,14,115.13,46.0],["interior material store chennai","Phrase","Generic Pharse Match",278,14,90.95,30.41],["decorative wall cladding","Phrase","Louvers",198,14,72.12,32.0],["wall decor sheets","Exact","Generic Pharse Match",136,13,90.21,31.37],["plywood price per sq ft","Phrase","Plywood",137,12,82.62,26.0],["feature wall panel design","Phrase","Louvers",146,12,70.89,30.0],["fluted panel chennai","Phrase","Louvers",81,11,97.16,32.97],["charcoal panel price","Phrase","Louvers",47,11,95.91,79.76],["marble wall panel design","Phrase","Louvers",133,11,75.03,23.49],["wall cladding panels","Phrase","Louvers",217,11,45.76,18.0],["furniture laminate sheets","Phrase","Generic Pharse Match",92,10,80.29,50.0],["wpc panel","Exact","Louvers",181,10,73.18,16.0],["laminate sheet catalogue","Phrase","Laminates Ad group",36,9,93.59,33.9],["interior decor shop near me","Exact","Exact Match X Generic",44,9,66.33,32.0],["plywood 8x4 price","Phrase","Plywood",116,9,51.3,15.0],["virgo laminates","Exact","Competitors",51,8,83.91,15.0],["sunmica decorative laminates","Phrase","Laminates Ad group",88,8,74.13,27.1],["water proof plywood","Phrase","Plywood",147,8,58.69,12.0],["wpc wall panel in chennai","Phrase","Louvers",41,8,37.44,9.24],["mdf dealer","Phrase","Generic Pharse Match",120,7,68.27,19.0],["sunmica laminates","Exact","Competitors",57,7,63.72,66.38],["wall panel","Exact","Louvers",131,7,57.78,13.0],["interior material shop near me","Phrase","Competitors",52,7,52.9,13.0],["wall panel chennai","Phrase","Louvers",127,7,50.2,13.0],["pvc panel design for room","Phrase","Generic Pharse Match",100,7,47.25,10.0],["plywoods in chennai","Phrase","Generic Pharse Match",77,7,37.28,10.0],["18mm plywood","Phrase","Plywood",143,7,36.09,12.0],["fluted wall panel for tv unit","Phrase","Louvers",33,7,28.07,9.0],["fluted panel in chennai","Phrase","Louvers",46,7,14.31,5.0],["next level decor","Exact","Generic Pharse Match",29,7,2.97,82.67],["laminate store chennai","Phrase","Generic Pharse Match",31,6,67.57,47.17],["hardwood plywood","Phrase","Plywood",40,6,55.76,42.38],["laminated plywood","Phrase","Plywood",71,6,46.17,10.0],["wall panels bedroom designs","Phrase","Louvers",42,6,36.89,5.0],["plywood","Exact","Plywood",171,6,31.34,9.0],["plywood shop near me","Phrase","Generic Pharse Match",70,6,24.74,5.0],["wall cladding near me","Phrase","Generic Pharse Match",36,6,21.32,3.0],["buy veneer sheets online","Phrase","Veneer",60,5,42.93,9.0],["nakoda creations","Exact","Competitors",19,5,35.39,5.0],["wpc wall panel price","Phrase","Louvers",123,5,34.61,10.0],["12mm plywood","Phrase","Plywood",33,5,33.32,6.0],["plywood dealer near me","Exact","Exact Match X Generic",21,5,21.97,8.05],["wpc panels for walls","Phrase","Exact Match X Generic",90,5,19.12,4.0],["wpc panels in chennai","Phrase","Louvers",34,5,18.82,5.0],["pvc wall panels bedroom designs","Phrase","Louvers",153,5,15.45,11.0],["arham decors","Exact","Competitors",15,4,36.11,16.0],["charcoal louvers","Exact","Louvers",48,4,35.04,11.0],["tv unit wall panel design","Exact","Louvers",245,4,29.19,6.0],["waterproof plywood price","Phrase","Plywood",88,4,28.62,4.5],["stylam laminates","Exact","Competitors",3,4,27.59,11.1],["mica sheet price","Phrase","Generic Pharse Match",52,4,26.67,6.0],["wall panel shop near me","Exact","Exact Match X Generic",28,4,26.35,3.0],["plywood brands in india","Phrase","Plywood",123,4,25.52,7.09],["wood veneer sheets","Phrase","Veneer",31,4,23.25,15.0],["kitchen cabinet laminate","Phrase","Laminates Ad group",39,4,21.11,6.0],["marine grade plywood price","Phrase","Plywood",45,4,19.91,5.0],["interior material shop near me","Phrase","Generic Pharse Match",51,4,19.45,6.0],["decorative pvc panel","Phrase","Exact Match X Generic",97,4,16.65,8.0],["wall panel for tv unit","Phrase","Louvers",99,4,12.59,6.0],["ply companies in india","Phrase","Exact Match X Generic",57,4,11.44,3.0],["laminates for furniture","Phrase","Laminates Ad group",66,3,38.79,8.0],["designer louver panel","Phrase","Louvers",36,3,31.61,6.0],["fluted wall panel price","Phrase","Louvers",35,3,29.92,8.0],["euro pratik laminates","Phrase","Competitors",5,3,28.76,5.0],["tv unit wall panel","Phrase","Louvers",86,3,26.82,3.0],["sunmica sheet 8x4 price","Exact","Exact Match X Generic",3,3,25.8,9.0],["laminates for wardrobe","Phrase","Laminates Ad group",62,3,22.42,8.0],["Veneer sheets near me","Phrase","Generic Pharse Match",16,3,22.15,10.0],["acrylic laminate for kitchen cabinets","Phrase","Laminates Ad group",28,3,12.4,2.0],["mdf plywood","Exact","Plywood",63,3,10.42,1.0],["3d wall panels near me","Phrase","Louvers",7,3,6.82,3.0],["stone finish laminate sheet","Phrase","Laminates Ad group",36,2,27.16,26.0],["liner laminate sheet","Phrase","Laminates Ad group",20,2,23.1,1.98],["Laminates in chennai","Phrase","Generic Pharse Match",24,2,21.83,5.0],["advance decorative laminates","Exact","Laminates Ad group",3,2,21.8,2.0],["wall panels for bedroom","Phrase","Louvers",26,2,17.41,2.0],["glossy laminate","Phrase","Generic Pharse Match",10,2,17.32,2.0],["wpc louvers price","Exact","Louvers",5,2,16.14,3.9],["plain colour laminate sheet","Phrase","Laminates Ad group",27,2,16.02,5.0],["mdf dealer","Exact","Exact Match X Generic",16,2,15.89,2.0],["textured laminate sheet","Phrase","Laminates Ad group",25,2,15.82,5.0],["ratan decor","Exact","Competitors",4,2,15.07,6.0],["acrylic laminate sheet price","Phrase","Generic Pharse Match",20,2,14.93,3.0],["plywood price 19mm","Phrase","Exact Match X Generic",6,2,12.56,3.0],["wardrobe laminate sheet","Phrase","Laminates Ad group",9,2,12.24,11.0],["tv cabinet wall panel price","Phrase","Louvers",19,2,11.13,1.99],["jain plywood","Exact","Competitors",16,2,10.95,2.0],["pvc fluted panel","Exact","Exact Match X Generic",26,2,10.3,2.0],["decorative wall panel","Phrase","Louvers",36,2,9.75,4.0],["pvc panels for walls","Phrase","Exact Match X Generic",37,2,8.44,2.0],["wpc louvers for wall","Phrase","Louvers",40,2,6.22,3.0],["plywood wholesale chennai","Phrase","Plywood",25,2,3.76,3.0],["pvc wall panel design","Phrase","Louvers",30,2,2.58,3.0],["louvers panel for wall","Phrase","Exact Match X Generic",21,1,17.19,1.01],["greenlam laminates","Exact","Competitors",11,1,11.79,1.0],["high gloss laminates","Phrase","Laminates Ad group",19,1,11.73,1.05],["digital printed laminate","Exact","Laminates Ad group",5,1,11.61,2.0],["shuttering plywood","Exact","Plywood",3,1,11.45,1.0],["marble finish laminate","Phrase","Laminates Ad group",21,1,10.82,4.0],["decorative laminate sheets","Exact","Exact Match X Generic",3,1,10.74,1.0],["pvc louvers","Phrase","Louvers",49,1,9.88,17.0],["century laminates","Exact","Competitors",3,1,9.55,5.0],["merino laminates chennai","Phrase","Competitors",6,1,9.51,3.0],["plywood sheet price","Exact","Exact Match X Generic",39,1,9.17,3.0],["charcoal wall panel price","Exact","Exact Match X Generic",9,1,9.12,2.01],["laminate sheet price","Exact","Exact Match X Generic",3,1,8.96,7.0],["greenply","Exact","Plywood",7,1,8.4,1.0],["wood look wall panel","Phrase","Louvers",43,1,6.65,1.0],["southern ply","Exact","Competitors",13,1,6.14,1.0],["louver panel for wardrobe","Exact","Exact Match X Generic",2,1,6.04,4.0],["greenlam laminates chennai","Phrase","Competitors",1,1,5.22,0.22],["designer laminate sheet","Phrase","Laminates Ad group",7,1,4.83,5.0],["wall panel design for bedroom","Phrase","Generic Pharse Match",9,1,4.74,1.0],["veneer for wall cladding","Phrase","Veneer",7,1,4.71,1.0],["decorative wooden panels for walls","Phrase","Louvers",24,1,4.45,1.0],["kwality laminates","Exact","Competitors",2,1,4.29,2.0],["laminate wardrobe","Phrase","Exact Match X Generic",39,1,4.2,1.0],["pvc wall panel price","Exact","Louvers",42,1,4.12,1.0],["living room wall cladding","Phrase","Louvers",26,1,4.11,3.0],["laminate sheets for cupboards","Phrase","Generic Pharse Match",11,1,3.74,1.0],["mdf plywood price","Exact","Plywood",22,1,3.7,1.0],["fluted wall panel design","Phrase","Louvers",20,1,3.65,1.0],["3d wall panel","Phrase","Louvers",60,1,3.34,3.0],["fluted louvers panel","Phrase","Louvers",15,1,3.34,1.0],["wpc louvers","Exact","Louvers",11,1,2.5,0.0],["plywood dealer","Exact","Exact Match X Generic",12,1,2.09,3.0],["wood mica sheet design","Phrase","Laminates Ad group",27,1,1.93,1.0],["wpc panel price per sq ft","Phrase","Louvers",9,1,1.72,1.0],["8x4 plywood price","Phrase","Plywood",3,1,1.59,0.5]]},{"key":"2026-09","label":"September 2026","period":"Sep 1–30, 2026","partial":false,"campaignClicks":1213,"campaignCost":8120.94,"campaignImpr":17121,"aiMaxClicks":0,"keywords":[["laminate sheet designs","Phrase","Laminates Ad group",697,80,815.53,244.93],["fluted panel","Phrase","Louvers",665,54,364.77,120.93],["merino laminates","Exact","Competitors",148,45,540.43,180.67],["designer wall cladding","Phrase","Generic Pharse Match",658,32,199.78,80.32],["plywood rate per sq ft","Phrase","Plywood",382,29,168.41,46.51],["laminate sheets online","Phrase","Laminates Ad group",295,22,232.63,91.38],["wall cladding panels","Phrase","Louvers",250,22,102.13,48.0],["pvc wall panel","Phrase","Louvers",538,21,125.28,37.0],["plywood price","Exact","Plywood",301,21,111.11,50.2],["next level decor","Exact","Generic Pharse Match",44,20,91.61,129.88],["merino laminates price","Phrase","Competitors",73,19,186.94,67.95],["interior material store chennai","Phrase","Generic Pharse Match",402,19,87.61,21.07],["sunmica decorative laminates","Phrase","Laminates Ad group",138,18,162.62,48.0],["decorative laminate sheet price","Phrase","Laminates Ad group",192,18,149.81,46.5],["decorative wall cladding","Phrase","Louvers",356,17,91.8,37.0],["louvers panel","Phrase","Louvers",232,16,126.86,39.0],["decorative pvc panel","Phrase","Exact Match X Generic",271,15,116.27,43.0],["18mm plywood","Phrase","Plywood",121,15,95.27,24.99],["plywood 8x4 price","Phrase","Plywood",125,15,78.68,20.51],["virgo laminates","Exact","Competitors",37,14,143.72,69.25],["wpc wall panel price","Phrase","Louvers",153,14,77.37,30.0],["feature wall panels","Phrase","Louvers",83,12,47.94,24.0],["interior wall cladding panels","Phrase","Louvers",157,11,107.31,36.19],["charcoal panel price","Phrase","Louvers",76,11,97.37,43.0],["wall decor sheets","Exact","Generic Pharse Match",170,11,93.92,32.0],["wpc panel","Exact","Louvers",229,11,58.27,14.0],["ply companies in india","Phrase","Exact Match X Generic",79,11,57.02,31.0],["mica sheet price","Phrase","Generic Pharse Match",84,10,73.64,19.5],["laminate dealer","Phrase","Exact Match X Generic",152,10,57.5,16.37],["interior wall panel design","Phrase","Louvers",119,10,45.96,29.0],["laminate sheet catalogue","Phrase","Laminates Ad group",53,9,92.32,37.0],["laminates for furniture","Phrase","Laminates Ad group",85,9,81.09,14.0],["laminate store chennai","Phrase","Generic Pharse Match",48,9,60.23,38.93],["pvc panel design for room","Phrase","Generic Pharse Match",210,9,56.11,19.0],["plywood price per sq ft","Phrase","Plywood",153,9,50.07,12.0],["mdf dealer","Phrase","Generic Pharse Match",179,9,48.81,16.0],["fluted panel chennai","Phrase","Louvers",76,9,45.3,7.0],["pvc wall panels bedroom designs","Phrase","Louvers",256,9,31.58,10.0],["interior material shop near me","Phrase","Competitors",47,8,53.59,10.0],["plywoods in chennai","Phrase","Generic Pharse Match",92,8,27.78,9.0],["charcoal louvers","Exact","Louvers",60,7,74.86,15.0],["laminates for wardrobe","Phrase","Laminates Ad group",63,7,62.39,23.0],["wall cladding near me","Phrase","Generic Pharse Match",42,7,29.62,11.44],["tv unit wall panel design","Exact","Louvers",237,7,26.58,6.0],["plywood shop near me","Phrase","Generic Pharse Match",69,7,17.11,5.0],["wood veneer sheets","Phrase","Veneer",53,6,43.63,45.0],["interior decor shop near me","Exact","Exact Match X Generic",44,6,39.93,6.0],["wood look wall panel","Phrase","Louvers",84,6,24.91,7.0],["plywood","Exact","Plywood",172,6,24.16,6.0],["pvc panels for walls","Phrase","Exact Match X Generic",161,6,22.08,6.0],["laminate veneer sheets","Phrase","Generic Pharse Match",59,5,38.23,14.0],["feature wall panel design","Phrase","Louvers",153,5,30.87,6.0],["wpc panels for walls","Phrase","Exact Match X Generic",145,5,29.87,7.0],["waterproof plywood price","Phrase","Plywood",64,5,29.39,9.0],["water proof plywood","Phrase","Plywood",71,5,27.37,8.0],["kitchen cabinet laminate","Phrase","Laminates Ad group",48,5,25.14,5.0],["laminated plywood","Phrase","Plywood",46,5,24.57,18.0],["marble wall panel design","Phrase","Louvers",133,5,22.93,6.0],["wall panel for tv unit","Phrase","Louvers",128,5,20.1,2.0],["stone finish laminate sheet","Phrase","Laminates Ad group",36,4,59.76,22.46],["laminate wardrobe","Phrase","Exact Match X Generic",57,4,49.53,31.0],["furniture laminate sheets","Phrase","Generic Pharse Match",60,4,42.83,6.0],["buy veneer sheets online","Phrase","Veneer",75,4,35.58,5.01],["fluted wall panel price","Phrase","Louvers",21,4,25.37,5.0],["designer louver panel","Phrase","Louvers",41,4,25.21,13.94],["mdf plywood","Exact","Plywood",54,4,22.79,8.0],["living room wall cladding","Phrase","Louvers",60,4,14.09,3.0],["textured laminate sheet","Phrase","Laminates Ad group",36,3,37.97,12.0],["plain colour laminate sheet","Phrase","Laminates Ad group",15,3,27.9,6.0],["decorative laminates price","Phrase","Laminates Ad group",55,3,24.56,3.0],["wardrobe laminate design","Phrase","Laminates Ad group",42,3,23.71,6.0],["pvc wall panel price","Exact","Louvers",49,3,23.46,8.0],["marble finish laminate","Phrase","Laminates Ad group",9,3,23.17,8.0],["high gloss laminates","Phrase","Laminates Ad group",39,3,17.04,10.0],["pvc louvers","Phrase","Louvers",33,3,16.43,5.0],["8x4 plywood price","Phrase","Plywood",8,3,14.42,5.0],["wall panel chennai","Phrase","Louvers",134,3,13.05,3.0],["fluted wall panel for tv unit","Phrase","Louvers",44,3,10.81,4.0],["wpc louvers for wall","Phrase","Louvers",39,3,10.12,6.0],["plywood dealer chennai","Exact","Exact Match X Generic",10,3,2.27,0.0],["water resistant plywood","Phrase","Plywood",35,2,22.98,13.0],["Veneer sheets near me","Phrase","Generic Pharse Match",15,2,18.0,2.0],["decorative veneer sheets","Phrase","Veneer",11,2,16.61,10.0],["fluted panel price per sq ft","Phrase","Louvers",2,2,16.1,9.0],["acrylic laminate for kitchen cabinets","Phrase","Laminates Ad group",34,2,13.88,5.0],["laminates for tv unit","Phrase","Laminates Ad group",13,2,13.76,2.0],["marine grade plywood price","Phrase","Plywood",37,2,12.74,2.0],["laminate shop near me","Exact","Exact Match X Generic",5,2,12.72,0.0],["plywood brands in india","Phrase","Plywood",139,2,11.3,3.0],["wall laminate sheets","Phrase","Generic Pharse Match",30,2,9.25,2.0],["3d wall panel price","Exact","Exact Match X Generic",1,2,9.12,2.0],["louvers panel for exterior","Phrase","Louvers",13,2,7.96,4.0],["tv panel readymade","Phrase","Louvers",20,2,7.26,3.0],["Laminates in chennai","Phrase","Generic Pharse Match",39,2,7.0,3.46],["plywood boards for sale","Exact","Exact Match X Generic",17,2,6.91,16.0],["wall panel shop near me","Phrase","Louvers",26,2,5.02,0.0],["wall panel shop near me","Exact","Exact Match X Generic",6,2,4.21,1.0],["interior material shop near me","Phrase","Generic Pharse Match",31,2,2.72,1.0],["decorative wall panel","Phrase","Louvers",32,1,9.99,3.0],["laminate showroom near me","Exact","Exact Match X Generic",4,1,8.89,0.98],["wooden louvers for wall","Phrase","Louvers",1,1,8.14,12.0],["wpc wall panel in chennai","Phrase","Louvers",23,1,7.77,7.0],["hardwood plywood","Phrase","Plywood",42,1,7.65,4.0],["pvc laminate sheet","Exact","Exact Match X Generic",12,1,7.54,3.0],["pvc louvers price","Exact","Exact Match X Generic",3,1,7.5,1.0],["bwr plywood","Phrase","Plywood",9,1,7.35,1.0],["euro pratik louvers","Exact","Exact Match X Generic",1,1,7.08,6.0],["Veneer price","Phrase","Veneer",2,1,7.0,2.0],["sunmica sheet price","Exact","Exact Match X Generic",3,1,6.64,2.0],["wall louvers price","Phrase","Louvers",20,1,6.09,1.0],["kwality laminates","Exact","Competitors",2,1,5.92,2.36],["pre laminated plywood","Phrase","Plywood",14,1,5.39,0.0],["ratan decor","Exact","Competitors",3,1,5.14,0.0],["wood veneer company","Phrase","Veneer",8,1,5.1,0.0],["12mm plywood","Phrase","Plywood",28,1,4.76,2.0],["pvc laminate sheet price","Phrase","Exact Match X Generic",6,1,4.71,2.0],["decorative wooden panels for walls","Phrase","Louvers",71,1,4.56,4.0],["bedroom wall panel design","Phrase","Generic Pharse Match",25,1,4.15,1.0],["wall panels bedroom designs","Phrase","Louvers",50,1,4.11,1.0],["charcoal louvers panel","Phrase","Louvers",23,1,4.08,1.0],["pvc fluted panel","Exact","Exact Match X Generic",17,1,4.06,1.0],["pvc wall sheet price","Exact","Exact Match X Generic",10,1,3.98,2.0],["tv cabinet wall panel price","Phrase","Louvers",4,1,3.96,2.0],["3d wall panel","Phrase","Louvers",90,1,3.96,1.0],["plywood square feet rate","Exact","Plywood",7,1,3.94,1.0],["fluted louvers panel","Phrase","Louvers",15,1,3.89,1.0],["wpc louvers","Exact","Louvers",26,1,3.85,1.0],["wpc panel price per sq ft","Phrase","Louvers",13,1,3.54,1.0],["wall panel shop salem","Exact","Louvers",6,1,3.07,0.0],["sharonply","Exact","Competitors",10,1,3.05,1.0],["wood veneer shop","Phrase","Veneer",14,1,3.04,0.0],["wood veneer sheets for sale","Phrase","Exact Match X Generic",27,1,2.67,9.0],["wpc panels in chennai","Phrase","Louvers",43,1,2.4,1.0],["accent wall panels","Phrase","Louvers",12,1,2.21,1.0],["pvc wall panel shop near me","Exact","Exact Match X Generic",2,1,1.86,0.0],["wpc louvers near me","Exact","Louvers",1,1,1.86,0.0],["fluted panel in chennai","Phrase","Louvers",19,1,1.29,1.0],["veneer plywood","Exact","Exact Match X Generic",3,1,0.94,3.0],["plywood wholesale chennai","Phrase","Plywood",29,1,0.7,0.0]]}]}</script>
+    <script>
+    (function () {
+        var el = document.getElementById('keyword-data');
+        if (!el) return;
+        var store = JSON.parse(el.textContent);
+        var months = store.months;
+        var sel = document.getElementById('kw-month-select');
+        var showAll = false;
+        var TH = 'padding:.65rem 1rem;color:#A0AEC0;font-weight:600;border-bottom:1px solid var(--border);font-size:.67rem;text-transform:uppercase;';
+        var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+        var inr = function (v, d) { return Number(v).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d }); };
+        var head = function (cols) { return cols.map(function (c, i) { return '<th style="' + TH + 'text-align:' + (i < 2 || c === 'Match' || c === 'Ad Group' ? 'left' : 'right') + ';">' + c + '</th>'; }).join(''); };
+        var td = function (v, opts) { opts = opts || {}; return '<td style="padding:.7rem 1rem;text-align:' + (opts.left ? 'left' : 'right') + ';color:' + (opts.color || '#A0AEC0') + ';' + (opts.bold ? 'font-weight:700;' : '') + '">' + v + '</td>'; };
+        var card = function (icon, grad, badge, label, value, change) {
+            return '<div class="metric-card"><div class="metric-header"><div class="metric-icon" style="background:linear-gradient(135deg,' + grad + ');">' + icon + '</div><span class="metric-badge badge-good">' + badge + '</span></div><div class="metric-label">' + label + '</div><div class="metric-value">' + value + '</div><div class="metric-change">' + change + '</div></div>';
+        };
+
+        months.forEach(function (m, i) {
+            var o = document.createElement('option');
+            o.value = i; o.textContent = m.label + (m.partial ? ' (' + m.period.replace(/, \d{4}$/, '') + ')' : '');
+            sel.appendChild(o);
+        });
+
+        function render() {
+            var i = +sel.value, m = months[i], prev = months[i + 1];
+            var kws = m.keywords;
+            var clicks = kws.reduce(function (a, k) { return a + k[4]; }, 0);
+            var cost = kws.reduce(function (a, k) { return a + k[5]; }, 0);
+            var impr = kws.reduce(function (a, k) { return a + k[3]; }, 0);
+            var top20 = kws.slice(0, 20);
+            var top20Clicks = top20.reduce(function (a, k) { return a + k[4]; }, 0);
+            var prevMap = {};
+            if (prev) prev.keywords.forEach(function (k) { prevMap[k[0] + '|' + k[1] + '|' + k[2]] = k[4]; });
+
+            var note = document.getElementById('kw-partial-note');
+            note.style.display = m.partial ? 'block' : 'none';
+            note.textContent = m.partial ? '⏳ Month in progress — ' + m.period + ' only. Numbers will change when the full month is exported.' : '';
+
+            document.getElementById('kw-cards').innerHTML =
+                card('🔑', '#4285F4,#34A853', 'Keywords', 'Keywords With Clicks', inr(kws.length, 0), m.period) +
+                card('🖱️', '#00C853,#00897B', 'Clicks', 'Keyword Clicks', inr(clicks, 0), 'Campaign total ' + inr(m.campaignClicks, 0) + (m.aiMaxClicks ? ' · incl. ' + inr(m.aiMaxClicks, 0) + ' AI Max' : '')) +
+                card('🏆', '#FBBC04,#F57C00', 'Top 20', 'Top 20 Share of Clicks', (clicks ? Math.round(top20Clicks / clicks * 100) : 0) + '%', inr(top20Clicks, 0) + ' of ' + inr(clicks, 0) + ' keyword clicks') +
+                card('💵', '#E84718,#C23B10', 'Cost', 'Keyword Spend', '₹' + inr(cost, 2), 'Avg CPC ₹' + (clicks ? (cost / clicks).toFixed(2) : '0') + ' · CTR ' + (impr ? (clicks / impr * 100).toFixed(2) : '0') + '%');
+
+            var list = showAll ? kws : top20;
+            document.getElementById('kw-table-title').textContent = (showAll ? 'All ' + kws.length + ' Keywords With Clicks' : 'Top 20 Keywords') + ' — ' + m.label;
+            document.getElementById('kw-table-sub').textContent = 'Sorted by clicks' + (prev ? ' · Δ vs ' + prev.label : '');
+            document.getElementById('kw-toggle').textContent = showAll ? 'Show top 20' : 'Show all ' + kws.length;
+            document.getElementById('kw-head').innerHTML = head(['#', 'Keyword', 'Match', 'Ad Group', 'Impr.', 'Clicks', 'CTR', 'Avg CPC', 'Cost ₹', 'Conv.', 'Δ Clicks']);
+            document.getElementById('kw-body').innerHTML = list.map(function (k, r) {
+                var p = prevMap[k[0] + '|' + k[1] + '|' + k[2]];
+                var delta = !prev ? '—' : (p === undefined ? '<span style="color:#00C853;font-weight:700;">new</span>' : (k[4] - p === 0 ? '0' : '<span style="color:' + (k[4] > p ? '#00C853' : '#F44336') + ';font-weight:700;">' + (k[4] > p ? '+' : '') + (k[4] - p) + '</span>'));
+                return '<tr style="border-bottom:1px solid rgba(255,255,255,0.05);">' +
+                    td(r + 1, { left: true }) + td(esc(k[0]), { left: true, color: '#E8EAED', bold: true }) + td(esc(k[1]), { left: true }) + td(esc(k[2]), { left: true }) +
+                    td(inr(k[3], 0)) + td(inr(k[4], 0), { color: '#E8EAED', bold: true }) + td(k[3] ? (k[4] / k[3] * 100).toFixed(2) + '%' : '—') +
+                    td('₹' + (k[5] / k[4]).toFixed(2)) + td('₹' + inr(k[5], 2), { color: '#E8EAED' }) + td(inr(k[6], 0)) + td(delta) + '</tr>';
+            }).join('');
+
+            var ags = {};
+            kws.forEach(function (k) { var a = ags[k[2]] = ags[k[2]] || { kw: 0, impr: 0, clicks: 0, cost: 0 }; a.kw++; a.impr += k[3]; a.clicks += k[4]; a.cost += k[5]; });
+            var prevAg = {};
+            if (prev) prev.keywords.forEach(function (k) { prevAg[k[2]] = (prevAg[k[2]] || 0) + k[4]; });
+            document.getElementById('kw-ag-head').innerHTML = head(['Ad Group', '', 'Keywords', 'Impr.', 'Clicks', 'Share', 'Avg CPC', 'Cost ₹', 'Δ Clicks']).replace('<th style="' + TH + 'text-align:left;"></th>', '');
+            document.getElementById('kw-ag-body').innerHTML = Object.keys(ags).sort(function (x, y) { return ags[y].clicks - ags[x].clicks; }).map(function (n) {
+                var a = ags[n], p = prevAg[n];
+                var d = (p === undefined || !prev) ? '—' : '<span style="color:' + (a.clicks >= p ? '#00C853' : '#F44336') + ';font-weight:700;">' + (a.clicks >= p ? '+' : '') + (a.clicks - p) + '</span>';
+                return '<tr style="border-bottom:1px solid rgba(255,255,255,0.05);">' + td(esc(n), { left: true, color: '#E8EAED', bold: true }) + td(a.kw) + td(inr(a.impr, 0)) + td(inr(a.clicks, 0), { color: '#E8EAED', bold: true }) +
+                    td(Math.round(a.clicks / clicks * 100) + '%') + td('₹' + (a.cost / a.clicks).toFixed(2)) + td('₹' + inr(a.cost, 2), { color: '#E8EAED' }) + td(d) + '</tr>';
+            }).join('');
+        }
+        sel.addEventListener('change', function () { showAll = false; render(); });
+        var gSel = document.getElementById('google-month-select');
+        var gMap = { 'google-november': '2026-11', 'google-october': '2026-10', 'google-september': '2026-09' };
+        if (gSel) gSel.addEventListener('change', function () {
+            var key = gMap[gSel.value];
+            if (!key) return;
+            months.forEach(function (m, i) { if (m.key === key) { sel.value = i; showAll = false; render(); } });
+        });
+        document.getElementById('kw-toggle').addEventListener('click', function () { showAll = !showAll; render(); });
+        render();
+    })();
+    </script>
+
         
 
     <div
         style="text-align:center;padding:2rem;margin-top:2rem;border-top:1px solid #2E2E2E;color:#3A3A3A;font-size:.78rem;font-family:'Inter',sans-serif;">
         Prepared by <strong style="color:#E84718;">REVINTECH</strong> <span style="color:#4A4A4A;">· Revolutionary in
             Technology</span> &nbsp;|&nbsp; Campaign Report for <strong style="color:#C8962A;">NEXT LEVEL</strong> <span
-            style="color:#4A4A4A;">nextleveldecor.in</span> &nbsp;|&nbsp; Oct 2025 – Sep 2026
+            style="color:#4A4A4A;">nextleveldecor.in</span> &nbsp;|&nbsp; Oct 2025 – Nov 2026
     </div>
 </body>
 
